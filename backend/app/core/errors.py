@@ -8,6 +8,8 @@ class AppError(Exception):
     """Base class for errors with a message that is safe to show to the user."""
 
     status_code = 400
+    # Lets the browser react to a specific error without reading the message.
+    code: str | None = None
 
     def __init__(self, message: str) -> None:
         super().__init__(message)
@@ -40,6 +42,18 @@ class ConflictError(AppError):
     """The change clashes with existing data."""
 
     status_code = 409
+
+
+class AttemptClosedError(ConflictError):
+    """The attempt is already submitted or its time is over."""
+
+    code = "attempt_closed"
+
+
+class SessionReplacedError(ConflictError):
+    """The exam was opened again in another tab or browser."""
+
+    code = "session_replaced"
 
 
 def describe_validation_errors(errors: Iterable[Mapping[str, Any]]) -> str:

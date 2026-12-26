@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** Phase 2 complete, waiting for the user's approval to start Phase 3
-**Next step:** 3.1
+**Current phase:** Phase 3 complete, waiting for the user's approval to start Phase 4
+**Next step:** 4.1
 
 ## Phases
 
@@ -9,7 +9,7 @@
 |---|---|---|
 | 1. Foundation, login and roles | Complete | 2026-12-26 |
 | 2. Question bank and exam creation | Complete | 2026-12-26 |
-| 3. Exam engine and results | Not started | |
+| 3. Exam engine and results | Complete | 2026-12-26 |
 | 4. Proctoring and live monitoring | Not started | |
 | 5. AI grading, analytics and certificates | Not started | |
 | 6. Polish and demo preparation | Not started | |
@@ -32,6 +32,15 @@
 | 2.4 | 2026-12-26 | Automated tests and Edge browser test |
 | 2.5 | 2026-12-26 | Edge browser test with a teacher and a student |
 | 2.6 | 2026-12-26 | 186 automated tests passed; Phase 1 browser test repeated |
+| 3.1 | 2026-12-26 | Automated tests and Edge browser test |
+| 3.2 | 2026-12-26 | Edge browser test, all five question types |
+| 3.3 | 2026-12-26 | Edge browser test with the network turned off and on |
+| 3.4 | 2026-12-26 | Edge browser test: refresh, second tab, unsent answer |
+| 3.5 | 2026-12-26 | Edge browser test: server submitted an expired attempt by itself |
+| 3.6 | 2026-12-26 | Marks match a hand-calculated paper; parallel save and submit test |
+| 3.7 | 2026-12-26 | Automated tests and Edge browser test |
+| 3.8 | 2026-12-26 | Automated tests; PDF opened and checked |
+| 3.9 | 2026-12-26 | 257 automated tests passed; Phase 1 and 2 browser tests repeated |
 
 ## Known issues
 
@@ -54,6 +63,9 @@ None.
 | 2026-12-26 | A published exam must return to draft before editing | Students never see a half-changed exam |
 | 2026-12-26 | All questions of an exam come from one subject | Matches a real paper and keeps analytics simple |
 | 2026-12-26 | Added `openpyxl` and `python-multipart` | Needed for Excel files and file uploads |
+| 2026-12-26 | Results can be published early if every assigned student has submitted | No waiting for the closing time, useful in the demo |
+| 2026-12-26 | Students see marks per question but not the correct answers | Questions stay reusable |
+| 2026-12-26 | Added `reportlab` | Needed for PDF files |
 
 ## Waiting for the user
 

@@ -1,5 +1,6 @@
 """Creates the application and connects all of its parts."""
 
+import asyncio
 import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -10,8 +11,9 @@ from fastapi.staticfiles import StaticFiles
 from app.core.config import FRONTEND_DIR, settings
 from app.core.database import create_tables
 from app.core.handlers import register_error_handlers
+from app.core.scheduler import submit_expired_regularly
 from app.pages import admin, public, student, teacher
-from app.routers import auth, exams, questions, subjects, users
+from app.routers import attempts, auth, exams, questions, results, reviews, subjects, users
 
 # Windows may map .js to text/plain, and browsers then refuse to run the scripts.
 mimetypes.add_type("text/javascript", ".js")
@@ -19,9 +21,11 @@ mimetypes.add_type("text/javascript", ".js")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Prepare the database before the first request."""
+    """Prepare the database, and submit expired exams while the server runs."""
     create_tables()
+    task = asyncio.create_task(submit_expired_regularly())
     yield
+    task.cancel()
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
@@ -29,7 +33,7 @@ register_error_handlers(app)
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
 
-for api_module in (auth, users, subjects, questions, exams):
+for api_module in (auth, users, subjects, questions, exams, attempts, reviews, results):
     app.include_router(api_module.router)
 
 for page_module in (public, admin, teacher, student):

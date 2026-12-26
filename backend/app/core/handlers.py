@@ -10,10 +10,14 @@ from app.core.errors import AppError, NotLoggedInError, describe_validation_erro
 from app.core.templates import render_page
 
 
-def error_response(request: Request, status_code: int, message: str) -> Response:
+def error_response(
+    request: Request, status_code: int, message: str, error_code: str | None = None
+) -> Response:
     """Return the error in the format the caller expects."""
     if request.url.path.startswith("/api/"):
-        return JSONResponse({"detail": message}, status_code=status_code)
+        return JSONResponse(
+            {"detail": message, "code": error_code}, status_code=status_code
+        )
     return render_page(
         request, "error.html", status_code=status_code, code=status_code, message=message
     )
@@ -23,7 +27,7 @@ def handle_app_error(request: Request, error: AppError) -> Response:
     is_page = not request.url.path.startswith("/api/")
     if is_page and isinstance(error, NotLoggedInError):
         return RedirectResponse("/login", status_code=303)
-    return error_response(request, error.status_code, error.message)
+    return error_response(request, error.status_code, error.message, error.code)
 
 
 def handle_http_error(request: Request, error: HTTPException) -> Response:

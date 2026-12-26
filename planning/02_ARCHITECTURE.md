@@ -25,7 +25,7 @@ MCA_major_project/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py           Creates the app and connects routers
-│   │   ├── core/             Settings, database, security, dependencies, errors, templates
+│   │   ├── core/             Settings, database, security, dependencies, errors, templates, scheduler
 │   │   ├── models/           Database tables
 │   │   ├── schemas/          Request and response shapes
 │   │   ├── routers/          API endpoints

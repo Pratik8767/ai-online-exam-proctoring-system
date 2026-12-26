@@ -97,7 +97,7 @@ In addition:
 
 Results can be published only when:
 
-1. The exam window has ended and no attempt is in progress.
+1. No attempt is in progress, and either the exam window has ended or every assigned student has submitted.
 2. Every answered descriptive question has final marks.
 3. Every attempt with a trust score below 60 has a teacher decision.
 

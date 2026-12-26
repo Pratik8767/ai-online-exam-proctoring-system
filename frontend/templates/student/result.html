@@ -1,0 +1,28 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Result{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/student/result.js"></script>{% endblock %}
+{% block content %}
+<p><a href="/student/dashboard">← My exams</a></p>
+<p class="muted" id="result-loading">Loading…</p>
+<div id="result-content" data-attempt-id="{{ attempt_id }}" hidden>
+  <div class="page-header">
+    <h1 id="exam-title"></h1>
+    <a class="button" href="/api/results/{{ attempt_id }}/scorecard">Download scorecard (PDF)</a>
+  </div>
+  <section class="stats" aria-label="Result summary">
+    <div class="card stat"><span>Score</span><strong id="score"></strong></div>
+    <div class="card stat"><span>Percentage</span><strong id="percentage"></strong></div>
+    <div class="card stat"><span>Rank</span><strong id="rank"></strong></div>
+    <div class="card stat"><span>Result</span><strong id="outcome"></strong></div>
+  </section>
+  <section class="card">
+    <h2>Marks by question</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>No.</th><th>Question</th><th>Marks</th><th>Out of</th></tr></thead>
+        <tbody id="question-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

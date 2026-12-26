@@ -8,6 +8,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, UtcDateTime, utc_now
 from app.models.enums import AttemptStatus, ReviewDecision, ViolationType, enum_column
+from app.models.exam import Exam
+from app.models.result import Result
+from app.models.user import User
 
 MAX_TRUST_SCORE = 100
 
@@ -38,6 +41,9 @@ class Attempt(Base):
     )
     review_note: Mapped[str | None] = mapped_column(Text)
 
+    exam: Mapped[Exam] = relationship()
+    student: Mapped[User] = relationship()
+    result: Mapped[Result | None] = relationship(cascade="all, delete-orphan")
     answers: Mapped[list["Answer"]] = relationship(cascade="all, delete-orphan")
     violations: Mapped[list["Violation"]] = relationship(cascade="all, delete-orphan")
 

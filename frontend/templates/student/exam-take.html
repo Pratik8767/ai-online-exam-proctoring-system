@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Exam{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/exam.css">
+<script type="module" src="/static/js/student/exam-take.js"></script>
+{% endblock %}
+{% block body %}
+<header class="exam-bar">
+  <strong id="exam-title">Exam</strong>
+  <span class="save-state" id="save-state" role="status"></span>
+  <span class="timer">Time left <strong id="timer" role="timer">--:--</strong></span>
+</header>
+<main class="page">
+  <p class="message" id="page-message" role="alert" hidden></p>
+  <p class="muted" id="exam-loading">Loading…</p>
+
+  <div class="exam-layout" id="exam-screen" data-exam-id="{{ exam_id }}" hidden>
+    <section class="card">
+      <div class="question-header">
+        <h1 id="question-number"></h1>
+        <span class="muted" id="question-marks"></span>
+      </div>
+      <p class="exam-question-text" id="question-text"></p>
+      <form id="answer-form"><fieldset class="plain-fieldset" id="answer-fields"></fieldset></form>
+      <label class="check-label"><input id="review-checkbox" type="checkbox"> Mark for review</label>
+      <div class="question-actions">
+        <button class="button button-secondary" id="previous-button" type="button">Previous</button>
+        <button class="button button-secondary" id="clear-button" type="button">Clear answer</button>
+        <button class="button" id="next-button" type="button">Next</button>
+      </div>
+    </section>
+    <aside class="card">
+      <h2>Questions</h2>
+      <div class="palette" id="palette"></div>
+      <ul class="palette-legend">
+        <li><span class="palette-sample is-answered">1</span> Answered</li>
+        <li><span class="palette-sample">1</span> Not answered</li>
+        <li><span class="palette-sample is-marked">1</span> Marked for review</li>
+      </ul>
+      <button class="button" id="submit-button" type="button">Submit exam</button>
+    </aside>
+  </div>
+
+  <section class="card" id="exam-finished" hidden>
+    <h1 id="finished-title"></h1>
+    <p id="finished-text"></p>
+    <a class="button" href="/student/dashboard">Go to dashboard</a>
+  </section>
+</main>
+
+<dialog id="submit-dialog" aria-labelledby="submit-title">
+  <h2 id="submit-title">Submit the exam?</h2>
+  <p id="submit-summary"></p>
+  <p>You cannot change your answers after submitting.</p>
+  <div class="dialog-actions">
+    <button class="button button-secondary" id="submit-cancel-button" type="button">Continue exam</button>
+    <button class="button" id="submit-confirm-button" type="button">Submit</button>
+  </div>
+</dialog>
+{% endblock %}

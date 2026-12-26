@@ -46,6 +46,7 @@ function showHeader(exam) {
   document.getElementById("locked-note").hidden = isDraft;
   publishButton.hidden = !isDraft;
   deleteButton.hidden = !isDraft;
+  document.getElementById("results-link").hidden = isDraft;
   unpublishButton.hidden = exam.status !== "published";
 }
 

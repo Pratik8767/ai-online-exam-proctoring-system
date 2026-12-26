@@ -10,21 +10,9 @@ from sqlalchemy.orm import Session
 from app.core.database import utc_now
 from app.models import Attempt, Exam, Subject, User, UserRole
 from conftest import LoginAs, make_question
+from exam_helpers import make_exam
 
 Users = dict[UserRole, User]
-
-
-def make_exam(subject_id: int, **changes: Any) -> dict[str, Any]:
-    now = utc_now()
-    exam = {
-        "title": "Unit test 1",
-        "subject_id": subject_id,
-        "starts_at": (now - timedelta(minutes=1)).isoformat(),
-        "ends_at": (now + timedelta(hours=2)).isoformat(),
-        "duration_minutes": 60,
-        "pass_percentage": 40,
-    }
-    return exam | changes
 
 
 @pytest.fixture

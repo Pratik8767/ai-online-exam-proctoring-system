@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import APIRouter
 
 from app.core.dependencies import DbSession, StudentUser, TeacherUser
-from app.models import Exam, User
+from app.models import Attempt, Exam, ExamStatus, User
 from app.schemas.exam import (
     AssignedExam,
     ExamDetail,
@@ -17,7 +17,7 @@ from app.schemas.exam import (
     ExamSummary,
     StudentChoice,
 )
-from app.services import exam_service, user_service
+from app.services import attempt_service, exam_service, user_service
 
 router = APIRouter(prefix="/api/exams", tags=["Exams"])
 
@@ -66,6 +66,17 @@ def to_detail(exam: Exam) -> ExamDetail:
     )
 
 
+def to_assigned_exam(exam: Exam, attempt: Attempt | None) -> AssignedExam:
+    return AssignedExam(
+        **get_common_fields(exam),
+        instructions=exam.instructions,
+        proctoring_enabled=exam.proctoring_enabled,
+        attempt_id=attempt.id if attempt else None,
+        attempt_status=attempt.status if attempt else None,
+        results_published=exam.status == ExamStatus.RESULTS_PUBLISHED,
+    )
+
+
 @router.get("")
 def list_exams(teacher: TeacherUser, db: DbSession) -> list[ExamSummary]:
     return [to_summary(exam) for exam in exam_service.list_exams(db, teacher)]
@@ -79,8 +90,9 @@ def create_exam(data: ExamInput, teacher: TeacherUser, db: DbSession) -> ExamDet
 @router.get("/assigned")
 def list_assigned_exams(student: StudentUser, db: DbSession) -> list[AssignedExam]:
     """Return the logged-in student's exams, without any questions."""
+    attempts = attempt_service.get_attempts_by_exam(db, student)
     return [
-        AssignedExam(**get_common_fields(exam), instructions=exam.instructions)
+        to_assigned_exam(exam, attempts.get(exam.id))
         for exam in exam_service.list_assigned_exams(db, student)
     ]
 

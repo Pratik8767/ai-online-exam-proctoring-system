@@ -14,7 +14,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.models import ExamStatus, QuestionType
+from app.models import AttemptStatus, ExamStatus, QuestionType
 from app.schemas.question import LongText
 
 MAX_DURATION_MINUTES = 600
@@ -118,7 +118,7 @@ class StudentChoice(BaseModel):
 
 
 class AssignedExam(BaseModel):
-    """What a student may know about an exam before starting it."""
+    """What a student may know about an exam outside the exam screen."""
 
     id: int
     title: str
@@ -130,3 +130,7 @@ class AssignedExam(BaseModel):
     timing: ExamTiming
     question_count: int
     total_marks: Decimal
+    proctoring_enabled: bool
+    attempt_id: int | None
+    attempt_status: AttemptStatus | None
+    results_published: bool

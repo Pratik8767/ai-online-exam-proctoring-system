@@ -84,6 +84,10 @@ h3 { margin: var(--space-large) 0 var(--space-medium); font-size: 1rem; }
 .plain-list { margin: 0; padding: 0; list-style: none; }
 .plain-list li { padding: var(--space-small) 0; border-bottom: 1px solid var(--color-border); }
 
+.section-heading { margin-top: var(--space-large); }
+
+.answer-text { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
 /* Buttons, badges and messages */
 .button {
   display: inline-block;

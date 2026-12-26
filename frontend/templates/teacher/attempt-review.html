@@ -1,0 +1,12 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Answer sheet{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/teacher/attempt-review.js"></script>{% endblock %}
+{% block content %}
+<p><a id="back-link" href="/teacher/exams">← Results</a></p>
+<p class="muted" id="sheet-loading">Loading…</p>
+<div id="sheet-content" data-attempt-id="{{ attempt_id }}" hidden>
+  <h1 id="student-name"></h1>
+  <p class="muted" id="sheet-summary"></p>
+  <div id="answer-list"></div>
+</div>
+{% endblock %}

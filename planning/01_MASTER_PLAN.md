@@ -67,7 +67,7 @@ Six phases, built in order. Each phase leaves a working application. Progress is
 | 4.4 | Tab switch, fullscreen exit and copy-paste detection |
 | 4.5 | Violation API and trust score |
 | 4.6 | Teacher's live monitoring page over WebSocket |
-| 4.7 | Violation report per attempt, with the teacher's decision |
+| 4.7 | Violation report per attempt, with the teacher's decision; add the decision rules to publishing and ranking |
 | 4.8 | Tests for trust score, cooldown and WebSocket access |
 
 **Done when**

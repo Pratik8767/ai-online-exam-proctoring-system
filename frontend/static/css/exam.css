@@ -1,0 +1,78 @@
+/* The exam screen */
+.exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small) var(--space-large);
+  padding: var(--space-medium) var(--space-large);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.save-state { color: var(--color-success); }
+.save-state.is-offline { color: var(--color-danger); font-weight: 600; }
+
+.timer { margin-left: auto; }
+.timer strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.timer.is-low strong { color: var(--color-danger); }
+
+.exam-layout { display: grid; grid-template-columns: 1fr 280px; align-items: start; gap: var(--space-large); }
+
+.question-header { display: flex; justify-content: space-between; gap: var(--space-medium); }
+
+.exam-question-text { font-size: 1.1rem; overflow-wrap: anywhere; white-space: pre-line; }
+
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: 0.75rem var(--space-medium);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.answer-option:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-light); }
+
+.question-actions { display: flex; flex-wrap: wrap; gap: var(--space-small); }
+.question-actions #next-button { margin-left: auto; }
+
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: var(--space-small); }
+
+.palette button, .palette-sample {
+  position: relative;
+  min-width: 2.4rem;
+  padding: 0.4rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+}
+
+.palette button { cursor: pointer; }
+.palette button[aria-current="true"] { outline: 3px solid var(--color-primary); }
+.palette .is-answered, .palette-sample.is-answered { background: var(--color-success); color: #ffffff; }
+
+/* A star as well as a colour, so the mark is visible to everyone. */
+.is-marked::after {
+  content: "★";
+  position: absolute;
+  top: -0.6rem;
+  right: -0.3rem;
+  color: var(--color-danger);
+}
+
+.palette-legend { padding: 0; list-style: none; }
+.palette-legend li { margin-bottom: var(--space-medium); }
+.palette-sample { display: inline-block; margin-right: var(--space-small); }
+
+@media (max-width: 800px) {
+  .exam-layout { grid-template-columns: 1fr; }
+}

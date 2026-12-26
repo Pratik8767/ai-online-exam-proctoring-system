@@ -1,0 +1,27 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Start exam{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/student/exam-start.js"></script>{% endblock %}
+{% block content %}
+<p><a href="/student/dashboard">← My exams</a></p>
+<p class="muted" id="exam-loading">Loading…</p>
+<section class="card" id="exam-intro" data-exam-id="{{ exam_id }}" hidden>
+  <h1 id="exam-title"></h1>
+  <dl class="details" id="exam-details"></dl>
+  <div id="instructions-block">
+    <h2 class="section-heading">Instructions from the teacher</h2>
+    <p class="question-text" id="exam-instructions"></p>
+  </div>
+  <h2 class="section-heading">Exam rules</h2>
+  <ul>
+    <li>You can take this exam only once.</li>
+    <li>The timer runs on the server. It does not stop if you refresh, close the page or lose the connection.</li>
+    <li>Answers are saved automatically. If you are disconnected, open the exam again to continue.</li>
+    <li>When the time ends, the exam is submitted automatically.</li>
+    <li>Keep the exam open in one tab only.</li>
+  </ul>
+  <form id="consent-form">
+    <label class="check-label"><input name="consent" type="checkbox" required> I have read the rules and I agree to them.</label>
+    <button class="button" type="submit">Start exam</button>
+  </form>
+</section>
+{% endblock %}

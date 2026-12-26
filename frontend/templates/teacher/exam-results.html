@@ -1,0 +1,27 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Exam results{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/teacher/exam-results.js"></script>{% endblock %}
+{% block content %}
+<p><a href="/teacher/exams/{{ exam_id }}">← Exam settings</a></p>
+<p class="muted" id="results-loading">Loading…</p>
+<div id="results-content" data-exam-id="{{ exam_id }}" hidden>
+  <div class="page-header">
+    <div>
+      <h1 id="exam-title"></h1>
+      <p class="muted" id="publish-note"></p>
+    </div>
+    <div class="row-actions">
+      <button class="button button-secondary" id="refresh-button" type="button">Refresh</button>
+      <button class="button" id="publish-button" type="button">Publish results</button>
+    </div>
+  </div>
+  <section class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Rank</th><th>Student</th><th>Status</th><th>Score</th><th>Percentage</th><th>Result</th><th>Answers</th></tr></thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
