@@ -47,6 +47,7 @@ function showHeader(exam) {
   publishButton.hidden = !isDraft;
   deleteButton.hidden = !isDraft;
   document.getElementById("results-link").hidden = isDraft;
+  document.getElementById("monitor-link").hidden = exam.status !== "published";
   unpublishButton.hidden = exam.status !== "published";
 }
 

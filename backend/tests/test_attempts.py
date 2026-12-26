@@ -84,7 +84,7 @@ def test_student_never_receives_answers(
         taker.state,
         resume(student, exam_id).json(),
         student.get("/api/exams/assigned").json(),
-        student.get(f"{taker.path}/status").json(),
+        taker.send_heartbeat().json(),
     ]
     text = str(replies)
     for word in SECRET_FIELDS | {"secret model", "secretword"}:
@@ -134,7 +134,7 @@ def test_other_students_have_no_access(
     token = {"session_token": taker.state["session_token"]}
 
     assert client.post("/api/attempts", json=body).status_code == 404
-    assert client.get(f"{taker.path}/status").status_code == 404
+    assert client.post(f"{taker.path}/heartbeat", json=token).status_code == 404
     assert client.put(f"{taker.path}/answers/1", json=token).status_code == 404
     assert client.post(f"{taker.path}/submit", json=token).status_code == 404
 

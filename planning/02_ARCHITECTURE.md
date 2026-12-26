@@ -105,5 +105,5 @@ Create a folder only when its first file is needed.
 1. The student's browser detects a violation and sends its type to the API.
 2. The server checks the attempt and cooldown, sets the time, saves it and updates the trust score.
 3. The server pushes the alert to the teacher over WebSocket.
-4. The student's browser also sends a regular heartbeat, used for online/offline status.
+4. The student's browser also sends a heartbeat every 10 seconds. After 25 seconds without one, the student is shown as offline.
 5. If the teacher's page reconnects, it first reloads the current state, so no alert is lost.

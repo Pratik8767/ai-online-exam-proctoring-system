@@ -1,0 +1,32 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Live monitoring{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/monitor.css">
+<script type="module" src="/static/js/teacher/exam-monitor.js"></script>
+{% endblock %}
+{% block content %}
+<p><a href="/teacher/exams/{{ exam_id }}">← Exam settings</a></p>
+<p class="muted" id="monitor-loading">Loading…</p>
+<div id="monitor-content" data-exam-id="{{ exam_id }}" hidden>
+  <div class="page-header">
+    <h1 id="exam-title"></h1>
+    <span class="badge" id="connection-state" role="status">Connecting…</span>
+  </div>
+  <div class="monitor-layout">
+    <section class="card">
+      <h2>Students</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Student</th><th>Status</th><th>Answered</th><th>Alerts</th><th>Trust score</th></tr></thead>
+          <tbody id="student-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Alerts</h2>
+      <p class="muted" id="no-alerts">No alerts yet.</p>
+      <ul class="plain-list alert-list" id="alert-list" aria-live="polite"></ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

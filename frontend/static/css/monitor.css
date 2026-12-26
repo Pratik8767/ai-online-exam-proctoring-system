@@ -1,0 +1,15 @@
+/* The live monitoring page */
+.monitor-layout { display: grid; grid-template-columns: 3fr 2fr; align-items: start; gap: var(--space-large); }
+
+.alert-list { max-height: 60vh; overflow-y: auto; }
+.alert-list li { display: grid; padding: var(--space-small) var(--space-medium); }
+.alert-list .is-new { animation: new-alert 6s ease-out; }
+
+@keyframes new-alert {
+  from { background: var(--color-danger-light); }
+  to { background: transparent; }
+}
+
+@media (max-width: 900px) {
+  .monitor-layout { grid-template-columns: 1fr; }
+}

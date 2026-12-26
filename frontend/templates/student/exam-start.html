@@ -1,6 +1,9 @@
 {% extends "dashboard-layout.html" %}
 {% block title %}Start exam{% endblock %}
-{% block scripts %}<script type="module" src="/static/js/student/exam-start.js"></script>{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/exam.css">
+<script type="module" src="/static/js/student/exam-start.js"></script>
+{% endblock %}
 {% block content %}
 <p><a href="/student/dashboard">← My exams</a></p>
 <p class="muted" id="exam-loading">Loading…</p>
@@ -18,10 +21,24 @@
     <li>Answers are saved automatically. If you are disconnected, open the exam again to continue.</li>
     <li>When the time ends, the exam is submitted automatically.</li>
     <li>Keep the exam open in one tab only.</li>
+    <li>Switching tabs, leaving fullscreen, and copying or pasting are recorded and shown to your teacher.</li>
   </ul>
+  <div id="camera-check">
+    <h2 class="section-heading">Camera check</h2>
+    <ul>
+      <li>Your camera stays on during the exam to check that exactly one face is visible.</li>
+      <li>The check runs only in your browser. No picture or video is recorded or sent.</li>
+      <li>Only the type and time of an alert are saved. Your teacher makes the final decision.</li>
+    </ul>
+    <button class="button button-secondary" id="camera-button" type="button">Check camera</button>
+    <div class="camera-box" id="camera-box" hidden>
+      <video id="camera-video" muted playsinline aria-label="Your camera"></video>
+    </div>
+    <p id="camera-status" role="status"></p>
+  </div>
   <form id="consent-form">
-    <label class="check-label"><input name="consent" type="checkbox" required> I have read the rules and I agree to them.</label>
-    <button class="button" type="submit">Start exam</button>
+    <label class="check-label"><input name="consent" type="checkbox" required> I have read the rules and I agree to be monitored during the exam.</label>
+    <button class="button" id="start-button" type="submit">Start exam</button>
   </form>
 </section>
 {% endblock %}

@@ -3,6 +3,7 @@
 import { api } from "../common/api.js";
 import { formatLabel, formatNumber } from "../common/format.js";
 import { createElement, createRow, showMessage } from "../common/ui.js";
+import { createTrustBadge } from "./trust-badge.js";
 
 const content = document.getElementById("results-content");
 const publishButton = document.getElementById("publish-button");
@@ -17,6 +18,12 @@ function createOutcome(row) {
   if (row.score === null) return "";
   if (row.pending_count) {
     return createElement("span", { text: `${row.pending_count} to mark`, className: "badge" });
+  }
+  if (row.needs_decision) {
+    return createElement("span", { text: "Decision needed", className: "badge badge-danger" });
+  }
+  if (row.decision === "disqualified") {
+    return createElement("span", { text: "Disqualified", className: "badge badge-danger" });
   }
   return createElement("span", {
     text: row.is_passed ? "Pass" : "Fail",
@@ -42,6 +49,7 @@ function showResults(results) {
     describeStatus(row, results.has_ended),
     row.score === null ? "–" : `${formatNumber(row.score)} / ${formatNumber(results.max_score)}`,
     row.percentage === null ? "–" : `${formatNumber(row.percentage)}%`,
+    row.trust_score === null ? "–" : createTrustBadge(row.trust_score),
     createOutcome(row),
     createAnswerLink(row),
   ])));

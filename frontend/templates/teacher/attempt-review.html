@@ -1,12 +1,41 @@
 {% extends "dashboard-layout.html" %}
 {% block title %}Answer sheet{% endblock %}
-{% block scripts %}<script type="module" src="/static/js/teacher/attempt-review.js"></script>{% endblock %}
+{% block scripts %}
+<script type="module" src="/static/js/teacher/attempt-review.js"></script>
+<script type="module" src="/static/js/teacher/attempt-proctoring.js"></script>
+{% endblock %}
 {% block content %}
 <p><a id="back-link" href="/teacher/exams">← Results</a></p>
 <p class="muted" id="sheet-loading">Loading…</p>
 <div id="sheet-content" data-attempt-id="{{ attempt_id }}" hidden>
   <h1 id="student-name"></h1>
   <p class="muted" id="sheet-summary"></p>
+  <section class="card">
+    <h2>Proctoring report</h2>
+    <p>Trust score: <span id="trust-score"></span></p>
+    <p class="muted" id="violation-note"></p>
+    <div class="table-wrapper" id="violation-table">
+      <table>
+        <thead><tr><th>Time</th><th>Violation</th><th>Points</th></tr></thead>
+        <tbody id="violation-rows"></tbody>
+      </table>
+    </div>
+    <form id="decision-form">
+      <fieldset class="plain-fieldset" id="decision-fields">
+        <div class="form-grid">
+          <label>Your decision
+            <select name="decision">
+              <option value="pending">Not decided</option>
+              <option value="cleared">Cleared, the attempt counts</option>
+              <option value="disqualified">Disqualified, no rank</option>
+            </select>
+          </label>
+          <label>Reason or note <input name="note" maxlength="1000"></label>
+        </div>
+        <button class="button" type="submit">Save decision</button>
+      </fieldset>
+    </form>
+  </section>
   <div id="answer-list"></div>
 </div>
 {% endblock %}

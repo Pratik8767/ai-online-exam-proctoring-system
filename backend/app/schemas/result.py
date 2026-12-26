@@ -4,9 +4,9 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from app.models import AttemptStatus, ExamStatus, QuestionType
+from app.models import AttemptStatus, ExamStatus, QuestionType, ReviewDecision, ViolationType
 
 
 class MarksInput(BaseModel):
@@ -38,6 +38,30 @@ class AnswerSheet(BaseModel):
     answers: list[ReviewedAnswer]
 
 
+class ViolationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    type: ViolationType
+    points_deducted: int
+    occurred_at: datetime
+
+
+class ProctoringReport(BaseModel):
+    """Everything the teacher needs for the final decision."""
+
+    trust_score: int
+    needs_decision: bool
+    decision: ReviewDecision
+    note: str | None
+    is_locked: bool
+    violations: list[ViolationResponse]
+
+
+class DecisionInput(BaseModel):
+    decision: ReviewDecision
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] = ""
+
+
 class StudentResultRow(BaseModel):
     """One line of the rank list. A student without an attempt has empty values."""
 
@@ -46,6 +70,9 @@ class StudentResultRow(BaseModel):
     attempt_id: int | None = None
     status: AttemptStatus | None = None
     pending_count: int = 0
+    trust_score: int | None = None
+    needs_decision: bool = False
+    decision: ReviewDecision | None = None
     score: Decimal | None = None
     percentage: Decimal | None = None
     is_passed: bool | None = None
@@ -82,6 +109,7 @@ class StudentResult(BaseModel):
     percentage: Decimal
     pass_percentage: Decimal
     is_passed: bool
+    is_disqualified: bool
     rank: int | None
     ranked_count: int
     questions: list[QuestionMarks]

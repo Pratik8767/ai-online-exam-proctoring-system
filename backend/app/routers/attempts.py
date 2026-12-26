@@ -1,6 +1,6 @@
 """Exam-taking API, for students only."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, BackgroundTasks
 
 from app.core.database import utc_now
 from app.core.dependencies import DbSession, StudentUser
@@ -14,9 +14,12 @@ from app.schemas.attempt import (
     PaperOption,
     PaperQuestion,
     SavedAnswer,
-    SubmitRequest,
+    SessionRequest,
+    ViolationInput,
+    ViolationReply,
 )
-from app.services import attempt_service
+from app.services import attempt_service, violation_service
+from app.websocket.connections import connections
 
 router = APIRouter(prefix="/api/attempts", tags=["Attempts"])
 
@@ -45,6 +48,7 @@ def to_state(attempt: Attempt) -> AttemptState:
         **to_time(attempt).model_dump(),
         id=attempt.id,
         exam_title=attempt.exam.title,
+        proctoring_enabled=attempt.exam.proctoring_enabled,
         deadline_at=attempt.deadline_at,
         session_token=attempt.session_token,
         questions=[to_paper_question(entries[id_]) for id_ in attempt.question_order],
@@ -73,10 +77,32 @@ def resume_attempt(data: AttemptResume, student: StudentUser, db: DbSession) -> 
     return to_state(attempt_service.resume_attempt(db, data.exam_id, student))
 
 
-@router.get("/{attempt_id}/status")
-def get_status(attempt_id: int, student: StudentUser, db: DbSession) -> AttemptTime:
-    """Return the remaining time according to the server."""
-    return to_time(attempt_service.get_open_or_closed_attempt(db, attempt_id, student))
+@router.post("/{attempt_id}/heartbeat")
+def send_heartbeat(
+    attempt_id: int, data: SessionRequest, student: StudentUser, db: DbSession
+) -> AttemptTime:
+    """Tell the server that the exam page is open, and get the remaining time."""
+    attempt = attempt_service.record_heartbeat(db, attempt_id, data.session_token, student)
+    return to_time(attempt)
+
+
+@router.post("/{attempt_id}/violations")
+def report_violation(
+    attempt_id: int,
+    data: ViolationInput,
+    student: StudentUser,
+    db: DbSession,
+    background_tasks: BackgroundTasks,
+) -> ViolationReply:
+    """Save a violation and show it on the teacher's screen at once."""
+    attempt = attempt_service.get_own_attempt(db, attempt_id, student)
+    violation = violation_service.record_violation(db, attempt, data.type, data.session_token)
+    if violation is not None:
+        alert = violation_service.create_alert(violation, attempt)
+        background_tasks.add_task(
+            connections.broadcast, attempt.exam_id, alert.model_dump(mode="json")
+        )
+    return ViolationReply(is_counted=violation is not None)
 
 
 @router.put("/{attempt_id}/answers/{question_id}")
@@ -88,7 +114,7 @@ def save_answer(
 
 @router.post("/{attempt_id}/submit")
 def submit_attempt(
-    attempt_id: int, data: SubmitRequest, student: StudentUser, db: DbSession
+    attempt_id: int, data: SessionRequest, student: StudentUser, db: DbSession
 ) -> AttemptTime:
     attempt = attempt_service.submit_attempt(db, attempt_id, data.session_token, student)
     return to_time(attempt)

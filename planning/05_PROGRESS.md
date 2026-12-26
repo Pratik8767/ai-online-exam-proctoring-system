@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** Phase 3 complete, waiting for the user's approval to start Phase 4
-**Next step:** 4.1
+**Current phase:** Phase 5 (approved by the user)
+**Next step:** 5.1
 
 ## Phases
 
@@ -10,7 +10,7 @@
 | 1. Foundation, login and roles | Complete | 2026-12-26 |
 | 2. Question bank and exam creation | Complete | 2026-12-26 |
 | 3. Exam engine and results | Complete | 2026-12-26 |
-| 4. Proctoring and live monitoring | Not started | |
+| 4. Proctoring and live monitoring | Complete | 2026-12-26 |
 | 5. AI grading, analytics and certificates | Not started | |
 | 6. Polish and demo preparation | Not started | |
 
@@ -41,10 +41,18 @@
 | 3.7 | 2026-12-26 | Automated tests and Edge browser test |
 | 3.8 | 2026-12-26 | Automated tests; PDF opened and checked |
 | 3.9 | 2026-12-26 | 257 automated tests passed; Phase 1 and 2 browser tests repeated |
+| 4.1 | 2026-12-26 | Works in Edge with no request to any other server |
+| 4.2 | 2026-12-26 | Edge browser test with a simulated camera |
+| 4.3 | 2026-12-26 | Simulated camera video with one, two and no faces |
+| 4.4 | 2026-12-26 | Edge browser test with a real second tab; a refresh is not counted |
+| 4.5 | 2026-12-26 | Automated tests: points, cooldown, minimum of 0 |
+| 4.6 | 2026-12-26 | Alert reached the teacher's page in 0.2 seconds |
+| 4.7 | 2026-12-26 | Automated tests and Edge browser test |
+| 4.8 | 2026-12-26 | 290 automated tests passed; Phase 1 to 3 browser tests repeated |
 
 ## Known issues
 
-None.
+- Face detection was tested with a simulated camera. A test with the real webcam of the demo laptop is still needed.
 
 ## Decision log
 
@@ -66,6 +74,8 @@ None.
 | 2026-12-26 | Results can be published early if every assigned student has submitted | No waiting for the closing time, useful in the demo |
 | 2026-12-26 | Students see marks per question but not the correct answers | Questions stay reusable |
 | 2026-12-26 | Added `reportlab` | Needed for PDF files |
+| 2026-12-26 | MediaPipe 0.10.21 instead of the newest version | Version 1.5.0 contains code that sends usage logs to a Google server |
+| 2026-12-26 | Pages may connect only to our own server (Content Security Policy) | Guarantees that camera images cannot leave the page |
 
 ## Waiting for the user
 

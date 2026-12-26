@@ -73,6 +73,12 @@
 .palette-legend li { margin-bottom: var(--space-medium); }
 .palette-sample { display: inline-block; margin-right: var(--space-small); }
 
+.camera-box { margin-top: var(--space-large); }
+.camera-box video { width: 100%; max-width: 320px; border-radius: var(--radius); background: var(--color-text); transform: scaleX(-1); }
+
+#camera-status { color: var(--color-success); }
+#camera-status.is-warning { color: var(--color-danger); font-weight: 600; }
+
 @media (max-width: 800px) {
   .exam-layout { grid-template-columns: 1fr; }
 }

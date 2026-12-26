@@ -115,10 +115,11 @@ def get_own_attempt(db: Session, attempt_id: int, student: User) -> Attempt:
     return attempt
 
 
-def get_open_or_closed_attempt(db: Session, attempt_id: int, student: User) -> Attempt:
-    """Return the student's attempt with an up-to-date status."""
+def record_heartbeat(db: Session, attempt_id: int, session_token: str, student: User) -> Attempt:
+    """Remember that the student is online."""
     attempt = get_own_attempt(db, attempt_id, student)
-    close_if_expired(db, attempt)
+    lock_open_attempt(db, attempt, session_token)
+    db.commit()
     return attempt
 
 
@@ -160,10 +161,10 @@ def check_selected_options(question: Question, data: AnswerInput) -> None:
 
 
 def lock_open_attempt(db: Session, attempt: Attempt, session_token: str) -> None:
-    """Allow a save only while the attempt is open.
+    """Allow a change only while the attempt is open, and note that the student is online.
 
-    The check and the write are one database statement, so an answer can never be
-    saved after the attempt has been graded.
+    The check and the write are one database statement, so nothing can be saved
+    after the attempt has been graded.
     """
     now = utc_now()
     result = db.execute(
@@ -183,13 +184,14 @@ def lock_open_attempt(db: Session, attempt: Attempt, session_token: str) -> None
     db.refresh(attempt)
     close_if_expired(db, attempt)
     if attempt.status != AttemptStatus.IN_PROGRESS:
-        raise AttemptClosedError("The exam is over, so this answer was not saved.")
+        raise AttemptClosedError("The exam is over.")
     raise SessionReplacedError("This exam was opened in another tab or browser.")
 
 
 def submit_attempt(db: Session, attempt_id: int, session_token: str, student: User) -> Attempt:
     """Submit the exam. Submitting again changes nothing."""
-    attempt = get_open_or_closed_attempt(db, attempt_id, student)
+    attempt = get_own_attempt(db, attempt_id, student)
+    close_if_expired(db, attempt)
     if attempt.status == AttemptStatus.IN_PROGRESS:
         if attempt.session_token != session_token:
             raise SessionReplacedError("This exam was opened in another tab or browser.")

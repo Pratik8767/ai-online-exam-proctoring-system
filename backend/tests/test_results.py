@@ -182,6 +182,6 @@ def test_scorecard_accepts_special_and_long_text() -> None:
     result = StudentResult(
         attempt_id=1, exam_title="<A> & B", subject_name="C", student_name="D <e>",
         submitted_at=utc_now(), score=-60, max_score=60, percentage=0, pass_percentage=40,
-        is_passed=False, rank=None, ranked_count=0, questions=questions,
+        is_passed=False, is_disqualified=False, rank=None, ranked_count=0, questions=questions,
     )  # fmt: skip
     assert create_scorecard(result).startswith(b"%PDF")

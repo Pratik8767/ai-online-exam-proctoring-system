@@ -6,7 +6,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, StringConstraints
 
-from app.models import AttemptStatus, QuestionType
+from app.models import AttemptStatus, QuestionType, ViolationType
 from app.schemas.question import AnswerNumber
 
 AnswerText = Annotated[str, StringConstraints(max_length=20000)]
@@ -31,8 +31,21 @@ class AnswerInput(BaseModel):
     is_marked_for_review: bool = False
 
 
-class SubmitRequest(BaseModel):
+class SessionRequest(BaseModel):
+    """Proves that the request comes from the tab that was opened last."""
+
     session_token: str
+
+
+class ViolationInput(SessionRequest):
+    """The browser sends only the type. The server sets the time and the points."""
+
+    type: ViolationType
+
+
+class ViolationReply(BaseModel):
+    # False if the same violation was counted a moment ago.
+    is_counted: bool
 
 
 class PaperOption(BaseModel):
@@ -69,6 +82,7 @@ class AttemptState(AttemptTime):
 
     id: int
     exam_title: str
+    proctoring_enabled: bool
     deadline_at: datetime
     session_token: str
     questions: list[PaperQuestion]

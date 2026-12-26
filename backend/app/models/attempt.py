@@ -45,7 +45,9 @@ class Attempt(Base):
     student: Mapped[User] = relationship()
     result: Mapped[Result | None] = relationship(cascade="all, delete-orphan")
     answers: Mapped[list["Answer"]] = relationship(cascade="all, delete-orphan")
-    violations: Mapped[list["Violation"]] = relationship(cascade="all, delete-orphan")
+    violations: Mapped[list["Violation"]] = relationship(
+        order_by="Violation.id", cascade="all, delete-orphan"
+    )
 
 
 class Answer(Base):

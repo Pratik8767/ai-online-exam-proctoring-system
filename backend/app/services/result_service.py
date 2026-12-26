@@ -5,12 +5,13 @@ from sqlalchemy.orm import Session
 
 from app.core.database import utc_now
 from app.core.errors import ConflictError, NotFoundError
-from app.models import Attempt, AttemptStatus, Exam, ExamStatus, Result, User
+from app.models import Attempt, AttemptStatus, Exam, ExamStatus, Result, ReviewDecision, User
 from app.schemas.exam import ExamTiming
 from app.schemas.result import ExamResults, QuestionMarks, StudentResult, StudentResultRow
 from app.services.attempt_service import get_own_attempt
 from app.services.exam_service import get_own_exam, get_timing
 from app.services.grading_service import ZERO, count_pending
+from app.services.violation_service import needs_decision
 
 
 def list_attempts(db: Session, exam: Exam) -> list[Attempt]:
@@ -45,6 +46,9 @@ def to_result_row(student: User, attempt: Attempt | None) -> StudentResultRow:
         return row
     row.attempt_id = attempt.id
     row.status = attempt.status
+    row.trust_score = attempt.trust_score
+    row.needs_decision = needs_decision(attempt)
+    row.decision = attempt.review_decision
     if attempt.result is not None:
         row.pending_count = count_pending(attempt)
         row.score = attempt.result.score
@@ -67,6 +71,9 @@ def find_publish_blocker(exam: Exam, attempts: list[Attempt]) -> str | None:
     pending_count = sum(count_pending(attempt) for attempt in attempts)
     if pending_count:
         return f"{pending_count} descriptive answer(s) still need marks."
+    undecided_count = sum(needs_decision(attempt) for attempt in attempts)
+    if undecided_count:
+        return f"{undecided_count} attempt(s) with a low trust score need your decision."
     return None
 
 
@@ -77,11 +84,19 @@ def publish_results(db: Session, exam_id: int, teacher: User) -> ExamResults:
     blocker = find_publish_blocker(exam, attempts)
     if blocker:
         raise ConflictError(blocker)
-    set_ranks([attempt.result for attempt in attempts])
+    ranked = [attempt for attempt in attempts if not is_disqualified(attempt)]
+    set_ranks([attempt.result for attempt in ranked])
+    for attempt in attempts:
+        if is_disqualified(attempt):
+            attempt.result.is_passed = False
     exam.status = ExamStatus.RESULTS_PUBLISHED
     exam.results_published_at = utc_now()
     db.commit()
     return get_exam_results(db, exam_id, teacher)
+
+
+def is_disqualified(attempt: Attempt) -> bool:
+    return attempt.review_decision == ReviewDecision.DISQUALIFIED
 
 
 def set_ranks(results: list[Result]) -> None:
@@ -116,6 +131,7 @@ def get_student_result(db: Session, attempt_id: int, student: User) -> StudentRe
         percentage=result.percentage,
         pass_percentage=exam.pass_percentage,
         is_passed=result.is_passed,
+        is_disqualified=is_disqualified(attempt),
         rank=result.rank,
         ranked_count=ranked_count or 0,
         questions=[

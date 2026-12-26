@@ -13,10 +13,18 @@ from app.models import (
     ExamStatus,
     Question,
     QuestionType,
+    ReviewDecision,
     User,
 )
-from app.schemas.result import AnswerSheet, ReviewedAnswer
+from app.schemas.result import (
+    AnswerSheet,
+    DecisionInput,
+    ProctoringReport,
+    ReviewedAnswer,
+    ViolationResponse,
+)
 from app.services.grading_service import ZERO, count_pending, is_answered, update_result
+from app.services.violation_service import needs_decision
 
 
 def get_attempt_for_review(db: Session, attempt_id: int, teacher: User) -> Attempt:
@@ -112,3 +120,31 @@ def set_descriptive_marks(
     update_result(attempt)
     db.commit()
     return get_answer_sheet(db, attempt_id, teacher)
+
+
+def get_proctoring_report(db: Session, attempt_id: int, teacher: User) -> ProctoringReport:
+    """Return the trust score, every violation and the teacher's decision."""
+    attempt = get_attempt_for_review(db, attempt_id, teacher)
+    return ProctoringReport(
+        trust_score=attempt.trust_score,
+        needs_decision=needs_decision(attempt),
+        decision=attempt.review_decision,
+        note=attempt.review_note,
+        is_locked=attempt.exam.status == ExamStatus.RESULTS_PUBLISHED,
+        violations=[ViolationResponse.model_validate(item) for item in attempt.violations],
+    )
+
+
+def set_decision(
+    db: Session, attempt_id: int, data: DecisionInput, teacher: User
+) -> ProctoringReport:
+    """Save the teacher's decision about the violations."""
+    attempt = get_attempt_for_review(db, attempt_id, teacher)
+    if attempt.exam.status == ExamStatus.RESULTS_PUBLISHED:
+        raise ConflictError("The results are published, so the decision is locked.")
+    if data.decision == ReviewDecision.DISQUALIFIED and not data.note:
+        raise InvalidRequestError("Write a reason for the disqualification.")
+    attempt.review_decision = data.decision
+    attempt.review_note = data.note or None
+    db.commit()
+    return get_proctoring_report(db, attempt_id, teacher)

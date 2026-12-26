@@ -17,6 +17,7 @@ PAGES = [
     ("/teacher/exams", {TEACHER}),
     ("/teacher/exams/1", {TEACHER}),
     ("/teacher/exams/1/results", {TEACHER}),
+    ("/teacher/exams/1/monitor", {TEACHER}),
     ("/teacher/attempts/1", {TEACHER}),
     ("/student/dashboard", {STUDENT}),
     ("/student/exams/1/start", {STUDENT}),
@@ -50,11 +51,15 @@ APIS = [
     ("POST", "/api/exams/1/unpublish", {TEACHER}),
     ("POST", "/api/attempts", {STUDENT}),
     ("POST", "/api/attempts/resume", {STUDENT}),
-    ("GET", "/api/attempts/1/status", {STUDENT}),
+    ("POST", "/api/attempts/1/heartbeat", {STUDENT}),
+    ("POST", "/api/attempts/1/violations", {STUDENT}),
     ("PUT", "/api/attempts/1/answers/1", {STUDENT}),
     ("POST", "/api/attempts/1/submit", {STUDENT}),
     ("GET", "/api/reviews/attempts/1", {TEACHER}),
     ("PUT", "/api/reviews/attempts/1/questions/1", {TEACHER}),
+    ("GET", "/api/reviews/attempts/1/proctoring", {TEACHER}),
+    ("PUT", "/api/reviews/attempts/1/decision", {TEACHER}),
+    ("GET", "/api/monitoring/exams/1", {TEACHER}),
     ("GET", "/api/results/exams/1", {TEACHER}),
     ("POST", "/api/results/exams/1/publish", {TEACHER}),
     ("GET", "/api/results/1", {STUDENT}),
@@ -110,6 +115,20 @@ def test_unknown_address(client: TestClient) -> None:
     assert "detail" in api.json()
 
 
-def test_scripts_have_correct_file_type(client: TestClient) -> None:
-    response = client.get("/static/js/common/api.js")
-    assert response.headers["content-type"].startswith("text/javascript")
+@pytest.mark.parametrize(
+    ("path", "file_type"),
+    [
+        ("js/common/api.js", "text/javascript"),
+        ("vendor/mediapipe/vision_bundle.mjs", "text/javascript"),
+        ("vendor/mediapipe/wasm/vision_wasm_internal.wasm", "application/wasm"),
+    ],
+)
+def test_scripts_have_correct_file_type(client: TestClient, path: str, file_type: str) -> None:
+    response = client.get(f"/static/{path}")
+    assert response.headers["content-type"].startswith(file_type)
+
+
+def test_pages_block_other_servers(client: TestClient) -> None:
+    policy = client.get("/login").headers["content-security-policy"]
+    assert "default-src 'self'" in policy
+    assert "http" not in policy

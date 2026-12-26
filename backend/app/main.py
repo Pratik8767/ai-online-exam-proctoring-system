@@ -13,10 +13,13 @@ from app.core.database import create_tables
 from app.core.handlers import register_error_handlers
 from app.core.scheduler import submit_expired_regularly
 from app.pages import admin, public, student, teacher
-from app.routers import attempts, auth, exams, questions, results, reviews, subjects, users
+from app.routers import attempts, auth, exams, monitoring, questions, results, reviews, subjects, users
+from app.websocket import monitoring_socket
 
 # Windows may map .js to text/plain, and browsers then refuse to run the scripts.
 mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/javascript", ".mjs")
+mimetypes.add_type("application/wasm", ".wasm")
 
 
 @asynccontextmanager
@@ -33,8 +36,19 @@ register_error_handlers(app)
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
 
-for api_module in (auth, users, subjects, questions, exams, attempts, reviews, results):
+for api_module in (
+    auth,
+    users,
+    subjects,
+    questions,
+    exams,
+    attempts,
+    monitoring,
+    reviews,
+    results,
+):
     app.include_router(api_module.router)
+app.include_router(monitoring_socket.router)
 
 for page_module in (public, admin, teacher, student):
     app.include_router(page_module.router, include_in_schema=False)

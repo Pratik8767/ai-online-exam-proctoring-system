@@ -56,7 +56,7 @@ def create_summary_table(result: StudentResult) -> Flowable:
         ("Percentage", f"{result.percentage}%"),
         ("Pass percentage", f"{format_decimal(result.pass_percentage)}%"),
         ("Rank", rank),
-        ("Result", "PASS" if result.is_passed else "FAIL"),
+        ("Result", describe_outcome(result)),
     ]
     rows = [[label, make_paragraph(value)] for label, value in details]
     style = [
@@ -65,6 +65,12 @@ def create_summary_table(result: StudentResult) -> Flowable:
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
     return Table(rows, colWidths=[45 * mm, 115 * mm], style=style)
+
+
+def describe_outcome(result: StudentResult) -> str:
+    if result.is_disqualified:
+        return "DISQUALIFIED"
+    return "PASS" if result.is_passed else "FAIL"
 
 
 def create_marks_table(result: StudentResult) -> Flowable:

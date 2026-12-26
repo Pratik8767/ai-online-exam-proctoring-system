@@ -10,12 +10,17 @@ function setText(elementId, text) {
   document.getElementById(elementId).textContent = text;
 }
 
+function describeOutcome(result) {
+  if (result.is_disqualified) return "Disqualified";
+  return result.is_passed ? "Pass" : "Fail";
+}
+
 function showResult(result) {
   setText("exam-title", result.exam_title);
   setText("score", `${formatNumber(result.score)} / ${formatNumber(result.max_score)}`);
   setText("percentage", `${formatNumber(result.percentage)}%`);
   setText("rank", result.rank ? `${result.rank} of ${result.ranked_count}` : "Not ranked");
-  setText("outcome", result.is_passed ? "Pass" : "Fail");
+  setText("outcome", describeOutcome(result));
   document.getElementById("question-rows").replaceChildren(
     ...result.questions.map((question, index) => createRow([
       index + 1,

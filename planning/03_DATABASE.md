@@ -91,6 +91,7 @@ In addition:
 - One continuous "face missing" or "multiple faces" incident counts once.
 - Multiple faces must be visible for 2 seconds before counting.
 - A camera that is turned off counts as face missing.
+- The proctoring switch of an exam controls only the camera checks. Tab switch, fullscreen and copy-paste are always checked.
 - The trust score never changes marks by itself.
 
 ## Publishing results
@@ -101,4 +102,4 @@ Results can be published only when:
 2. Every answered descriptive question has final marks.
 3. Every attempt with a trust score below 60 has a teacher decision.
 
-Publishing calculates ranks and creates certificates for students who passed. Marks are locked afterwards. Disqualified students get no rank and no certificate.
+A disqualification needs a written reason. Publishing calculates ranks and creates certificates for students who passed. Marks are locked afterwards. Disqualified students get no rank and no certificate.

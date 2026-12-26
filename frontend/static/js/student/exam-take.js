@@ -4,11 +4,13 @@ import { api } from "../common/api.js";
 import { hideMessage, showMessage } from "../common/ui.js";
 import { AnswerSaver } from "./answer-saver.js";
 import { ExamTimer } from "./exam-timer.js";
+import { Proctoring } from "./proctoring.js";
 import { createPalette, updatePaletteButton } from "./question-palette.js";
 import { createEmptyAnswer, isAnswered, showQuestion } from "./question-view.js";
 
 const TYPING_DELAY_MS = 800;
-const TIME_CHECK_MS = 30000;
+// The server shows a student as offline after 25 seconds without a heartbeat.
+const HEARTBEAT_MS = 10000;
 const SAVE_STATES = {
   saving: "Saving…",
   saved: "All answers saved",
@@ -25,7 +27,8 @@ let answers = new Map();
 let currentIndex = 0;
 let saver = null;
 let timer = null;
-let timeCheck = null;
+let heartbeat = null;
+let proctoring = null;
 let isFinished = false;
 
 /* Questions and answers */
@@ -80,18 +83,21 @@ function showSaveState(state) {
   element.classList.toggle("is-offline", state === "offline");
 }
 
-async function checkTime() {
+/** Tell the server that this page is open, and correct the timer. */
+async function sendHeartbeat() {
   try {
-    const { status, seconds_remaining: seconds } = await api.get(`/attempts/${attempt.id}/status`);
-    if (isFinished) return;
-    if (status === "in_progress") {
-      timer.setRemaining(seconds);
-    } else {
-      finishExam("Exam submitted", "Your time is over and your saved answers were submitted.");
-    }
-  } catch {
+    const reply = await api.post(`/attempts/${attempt.id}/heartbeat`, {
+      session_token: attempt.session_token,
+    });
+    if (!isFinished) timer.setRemaining(reply.seconds_remaining);
+  } catch (error) {
     // The saver already tells the student about connection problems.
+    if (error.code) closeExam(error);
   }
+}
+
+function showViolationWarning(name) {
+  showMessage(`Warning: "${name}" was recorded and shown to your teacher.`, "error");
 }
 
 /* Finishing */
@@ -151,7 +157,8 @@ function finishExam(title, text, isOver = true) {
   if (isFinished) return;
   isFinished = true;
   timer?.stop();
-  clearInterval(timeCheck);
+  clearInterval(heartbeat);
+  proctoring?.stop();
   saver?.stop();
   if (isOver) saver?.clearStorage();
   submitDialog.close();
@@ -191,10 +198,15 @@ async function start() {
     createPalette(attempt.questions, goToQuestion);
     connectEvents();
     goToQuestion(0);
-    screen.hidden = false;
+    proctoring = new Proctoring(attempt, {
+      onExamVisible: (isVisible) => { screen.hidden = !isVisible; },
+      onCounted: showViolationWarning,
+      onClosed: closeExam,
+    });
+    proctoring.showGate("Open exam in fullscreen");
     timer = new ExamTimer(getElement("timer"), handleTimeEnd);
     timer.setRemaining(attempt.seconds_remaining);
-    timeCheck = setInterval(checkTime, TIME_CHECK_MS);
+    heartbeat = setInterval(sendHeartbeat, HEARTBEAT_MS);
     await saver.sendAll();
   } catch (error) {
     if (error.code) {

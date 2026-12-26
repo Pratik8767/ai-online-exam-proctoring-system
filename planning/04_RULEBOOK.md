@@ -67,6 +67,7 @@ If the plan has to change, tell the user first. Then update the planning file an
 - Use HttpOnly, SameSite cookies, and check the origin of WebSocket connections.
 - Limit the size and type of uploaded files.
 - Never store or upload camera images or video.
+- Keep the Content Security Policy strict. It stops pages from contacting any other server.
 
 ## 8. Testing
 

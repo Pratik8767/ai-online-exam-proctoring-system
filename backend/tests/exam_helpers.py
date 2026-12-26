@@ -109,3 +109,11 @@ class ExamTaker:
     def submit(self) -> Any:
         body = {"session_token": self.state["session_token"]}
         return self.client.post(f"{self.path}/submit", json=body)
+
+    def send_heartbeat(self) -> Any:
+        body = {"session_token": self.state["session_token"]}
+        return self.client.post(f"{self.path}/heartbeat", json=body)
+
+    def report(self, violation_type: str) -> Any:
+        body = {"session_token": self.state["session_token"], "type": violation_type}
+        return self.client.post(f"{self.path}/violations", json=body)
