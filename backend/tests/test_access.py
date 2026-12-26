@@ -17,7 +17,10 @@ PAGES = [
     ("/teacher/exams", {TEACHER}),
     ("/teacher/exams/1", {TEACHER}),
     ("/teacher/exams/1/results", {TEACHER}),
+    ("/admin/reports", {ADMIN}),
     ("/teacher/exams/1/monitor", {TEACHER}),
+    ("/teacher/exams/1/analytics", {TEACHER}),
+    ("/student/progress", {STUDENT}),
     ("/teacher/attempts/1", {TEACHER}),
     ("/student/dashboard", {STUDENT}),
     ("/student/exams/1/start", {STUDENT}),
@@ -63,6 +66,10 @@ APIS = [
     ("GET", "/api/results/exams/1", {TEACHER}),
     ("POST", "/api/results/exams/1/publish", {TEACHER}),
     ("GET", "/api/results/1", {STUDENT}),
+    ("GET", "/api/certificates/1", {STUDENT}),
+    ("GET", "/api/analytics/me", {STUDENT}),
+    ("GET", "/api/analytics/exams/1", {TEACHER}),
+    ("GET", "/api/analytics/overview", {ADMIN}),
     ("GET", "/api/results/1/scorecard", {STUDENT}),
 ]
 

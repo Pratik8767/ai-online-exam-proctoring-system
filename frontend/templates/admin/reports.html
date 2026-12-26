@@ -1,0 +1,29 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Reports{% endblock %}
+{% block scripts %}
+<script defer src="/static/vendor/chartjs/chart.umd.js"></script>
+<script type="module" src="/static/js/admin/reports.js"></script>
+{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="muted" id="page-status">Loading…</p>
+<div id="report-content" hidden>
+  <section class="stats" aria-label="Summary">
+    <div class="card stat"><span>Published exams</span><strong id="exam-count"></strong></div>
+    <div class="card stat"><span>Attempts</span><strong id="attempt-count"></strong></div>
+    <div class="card stat"><span>Average score</span><strong id="average-score"></strong></div>
+    <div class="card stat"><span>Pass rate</span><strong id="pass-rate"></strong></div>
+  </section>
+  <div class="chart-columns">
+    <section class="card">
+      <h2>Average score by subject (%)</h2>
+      <p class="muted" id="no-subjects" hidden>No results are published yet.</p>
+      <div class="chart-box" id="subject-chart-box"><canvas id="subject-chart" role="img"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Proctoring alerts by type</h2>
+      <div class="chart-box" id="violation-chart-box"><canvas id="violation-chart" role="img"></canvas></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

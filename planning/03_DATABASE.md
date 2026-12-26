@@ -72,6 +72,18 @@ SQLite through SQLAlchemy, portable to MySQL. Every table has an `id` primary ke
 - Equal scores share a rank: 1, 1, 3.
 - Absent students are listed as absent and get no rank.
 
+## Suggested marks
+
+- Suggestion = 70% text similarity + 30% keyword match, rounded to the nearest half mark.
+- Without keywords, only the text similarity counts.
+- The suggestion is stored separately and never counts until the teacher saves marks.
+
+## Analytics rules
+
+- A topic is weak below 50% of its marks.
+- Real question difficulty: easy from 70%, medium from 40%, hard below 40% of the marks on average.
+- Disqualified attempts are left out. Student and admin averages use published results only.
+
 ## Trust score rules
 
 Every attempt starts at 100.
@@ -102,4 +114,4 @@ Results can be published only when:
 2. Every answered descriptive question has final marks.
 3. Every attempt with a trust score below 60 has a teacher decision.
 
-A disqualification needs a written reason. Publishing calculates ranks and creates certificates for students who passed. Marks are locked afterwards. Disqualified students get no rank and no certificate.
+A disqualification needs a written reason. Publishing calculates ranks. Marks are locked afterwards. A student who passed gets the certificate at the first download. Disqualified students get no rank and no certificate.

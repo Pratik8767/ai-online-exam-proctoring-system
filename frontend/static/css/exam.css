@@ -19,7 +19,7 @@
 .timer strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .timer.is-low strong { color: var(--color-danger); }
 
-.exam-layout { display: grid; grid-template-columns: 1fr 280px; align-items: start; gap: var(--space-large); }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: var(--space-large); }
 
 .question-header { display: flex; justify-content: space-between; gap: var(--space-medium); }
 
@@ -80,5 +80,5 @@
 #camera-status.is-warning { color: var(--color-danger); font-weight: 600; }
 
 @media (max-width: 800px) {
-  .exam-layout { grid-template-columns: 1fr; }
+  .exam-layout { grid-template-columns: minmax(0, 1fr); }
 }

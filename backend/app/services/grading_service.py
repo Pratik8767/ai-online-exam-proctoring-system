@@ -3,6 +3,7 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 from app.models import Answer, Attempt, ExamQuestion, Question, QuestionType, Result
+from app.services.suggestion_service import suggest_marks
 
 ZERO = Decimal("0")
 TWO_PLACES = Decimal("0.01")
@@ -37,7 +38,14 @@ def grade_attempt(attempt: Attempt) -> None:
     """Mark every objective answer and calculate the first result."""
     entries = {entry.question_id: entry for entry in attempt.exam.exam_questions}
     for answer in attempt.answers:
-        answer.awarded_marks = grade_answer(entries[answer.question_id], answer)
+        entry = entries[answer.question_id]
+        answer.awarded_marks = grade_answer(entry, answer)
+        if answer.awarded_marks is None:
+            # Only a hint. The teacher still has to save the final marks.
+            question = entry.question
+            answer.suggested_marks = suggest_marks(
+                answer.text_answer, question.model_answer, question.keywords, entry.marks
+            )
     update_result(attempt)
 
 

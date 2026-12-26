@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Verify certificate{% endblock %}
+{% block body %}
+<main class="center-page">
+  <section class="card narrow-card">
+    <h1>Verify certificate</h1>
+    {% if certificate %}
+    <p class="message message-success">✓ This certificate is valid.</p>
+    <dl class="details">
+      <dt>Name</dt><dd>{{ certificate.student_name }}</dd>
+      <dt>Exam</dt><dd>{{ certificate.exam_title }}</dd>
+      <dt>Subject</dt><dd>{{ certificate.subject_name }}</dd>
+      <dt>Score</dt><dd>{{ certificate.percentage }}%</dd>
+      <dt>Exam date</dt><dd>{{ certificate.exam_date.astimezone().strftime("%d %B %Y") }}</dd>
+      <dt>Issued on</dt><dd>{{ certificate.issued_at.astimezone().strftime("%d %B %Y") }}</dd>
+      <dt>Code</dt><dd>{{ certificate.code }}</dd>
+    </dl>
+    <p class="muted">Compare these details with the certificate you received.</p>
+    {% else %}
+    {% if code %}
+    <p class="message message-error">✗ Not valid. No certificate has the code “{{ code }}”.</p>
+    {% endif %}
+    <form action="/verify" method="get">
+      <label>Certificate code
+        <input name="code" placeholder="ABCD-EFGH-2345" maxlength="30" autocomplete="off" required>
+      </label>
+      <button class="button" type="submit">Verify</button>
+    </form>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

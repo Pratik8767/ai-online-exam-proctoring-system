@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     login_hours: int = 8
     cookie_secure: bool = False
     bcrypt_rounds: int = 12
+    public_url: str = ""
 
 
 settings = Settings()

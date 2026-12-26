@@ -67,6 +67,7 @@ def to_reviewed_answer(entry: ExamQuestion, answer: Answer | None) -> ReviewedAn
         student_answer=describe_answer(question, answer),
         correct_answer=describe_correct_answer(question),
         max_marks=entry.marks,
+        suggested_marks=answer.suggested_marks if answer else None,
         awarded_marks=answer.awarded_marks if answer else ZERO,
     )
 

@@ -2,7 +2,7 @@
 
 import { api } from "../common/api.js";
 import { formatNumber, formatQuestionType } from "../common/format.js";
-import { createElement, runWithDisabledSubmit, showMessage } from "../common/ui.js";
+import { createButton, createElement, runWithDisabledSubmit, showMessage } from "../common/ui.js";
 
 const content = document.getElementById("sheet-content");
 const reviewPath = `/reviews/attempts/${content.dataset.attemptId}`;
@@ -38,7 +38,19 @@ function createMarksForm(answer) {
     runWithDisabledSubmit(form, () => saveMarks(answer, input.value));
   });
   button.type = "submit";
+  if (answer.suggested_marks !== null) form.prepend(createSuggestion(answer, input));
   return form;
+}
+
+/** The suggestion only fills the input. Marks count after the teacher saves them. */
+function createSuggestion(answer, input) {
+  const marks = formatNumber(answer.suggested_marks);
+  const text = `Suggested marks: ${marks} / ${formatNumber(answer.max_marks)}. `
+    + "Based on similar words and keywords, so please check the answer yourself.";
+  return createElement("div", { className: "suggestion" }, [
+    createElement("span", { text }),
+    createButton("Use suggestion", () => { input.value = marks; }),
+  ]);
 }
 
 /** Only the header is refreshed, so marks typed for other answers are kept. */

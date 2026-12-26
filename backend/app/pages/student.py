@@ -14,6 +14,11 @@ def dashboard(request: Request, user: StudentUser) -> HTMLResponse:
     return render_page(request, "student/dashboard.html", user=user)
 
 
+@router.get("/progress")
+def progress_page(request: Request, user: StudentUser) -> HTMLResponse:
+    return render_page(request, "student/progress.html", user=user)
+
+
 @router.get("/exams/{exam_id}/start")
 def start_page(request: Request, exam_id: int, user: StudentUser) -> HTMLResponse:
     """Show instructions and consent. The API checks that the exam is assigned."""

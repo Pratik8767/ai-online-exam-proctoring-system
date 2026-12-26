@@ -1,0 +1,27 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}My progress{% endblock %}
+{% block scripts %}
+<script defer src="/static/vendor/chartjs/chart.umd.js"></script>
+<script type="module" src="/static/js/student/progress.js"></script>
+{% endblock %}
+{% block content %}
+<h1>My progress</h1>
+<p class="muted" id="page-status">Loading…</p>
+<div id="progress-content" hidden>
+  <section class="card">
+    <h2>Score in each exam (%)</h2>
+    <div class="chart-box"><canvas id="score-chart" role="img" aria-label="Line chart of your percentage in each exam"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>Topics</h2>
+    <p id="weak-topics"></p>
+    <div class="chart-box" id="topic-chart-box"><canvas id="topic-chart" role="img" aria-label="Bar chart of your marks in each topic. The table below has the same values."></canvas></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Topic</th><th>Subject</th><th>Questions</th><th>Marks (%)</th><th></th></tr></thead>
+        <tbody id="topic-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Exam analytics{% endblock %}
+{% block scripts %}
+<script defer src="/static/vendor/chartjs/chart.umd.js"></script>
+<script type="module" src="/static/js/teacher/exam-analytics.js"></script>
+{% endblock %}
+{% block content %}
+<p><a href="/teacher/exams/{{ exam_id }}/results">← Results</a></p>
+<h1 id="exam-title">Exam analytics</h1>
+<p class="muted" id="page-status">Loading…</p>
+<div id="analytics-content" data-exam-id="{{ exam_id }}" hidden>
+  <section class="stats" aria-label="Summary">
+    <div class="card stat"><span>Attempts</span><strong id="attempt-count"></strong></div>
+    <div class="card stat"><span>Average score</span><strong id="average-score"></strong></div>
+    <div class="card stat"><span>Pass rate</span><strong id="pass-rate"></strong></div>
+  </section>
+  <section class="card">
+    <h2>Students by score (%)</h2>
+    <div class="chart-box"><canvas id="band-chart" role="img"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>Question difficulty</h2>
+    <p class="muted">Average share of the marks that students got. Easy: 70% or more. Medium: 40% to 69%. Hard: less than 40%.</p>
+    <div class="chart-box" id="question-chart-box"><canvas id="question-chart" role="img" aria-label="Bar chart of the average marks of each question. The table below has the same values."></canvas></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>No.</th><th>Question</th><th>Topic</th><th>Average (%)</th><th>Set by teacher</th><th>Real difficulty</th></tr></thead>
+        <tbody id="question-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

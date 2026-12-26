@@ -19,6 +19,11 @@ def users_page(request: Request, user: AdminUser) -> HTMLResponse:
     return render_page(request, "admin/users.html", user=user)
 
 
+@router.get("/reports")
+def reports_page(request: Request, user: AdminUser) -> HTMLResponse:
+    return render_page(request, "admin/reports.html", user=user)
+
+
 @router.get("/subjects")
 def subjects_page(request: Request, user: AdminUser) -> HTMLResponse:
     return render_page(request, "admin/subjects.html", user=user)

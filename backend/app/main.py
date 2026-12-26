@@ -13,7 +13,19 @@ from app.core.database import create_tables
 from app.core.handlers import register_error_handlers
 from app.core.scheduler import submit_expired_regularly
 from app.pages import admin, public, student, teacher
-from app.routers import attempts, auth, exams, monitoring, questions, results, reviews, subjects, users
+from app.routers import (
+    analytics,
+    attempts,
+    auth,
+    certificates,
+    exams,
+    monitoring,
+    questions,
+    results,
+    reviews,
+    subjects,
+    users,
+)
 from app.websocket import monitoring_socket
 
 # Windows may map .js to text/plain, and browsers then refuse to run the scripts.
@@ -46,6 +58,8 @@ for api_module in (
     monitoring,
     reviews,
     results,
+    analytics,
+    certificates,
 ):
     app.include_router(api_module.router)
 app.include_router(monitoring_socket.router)

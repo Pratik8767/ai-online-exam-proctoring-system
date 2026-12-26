@@ -35,6 +35,11 @@ def results_page(request: Request, exam_id: int, user: TeacherUser) -> HTMLRespo
     return render_page(request, "teacher/exam-results.html", user=user, exam_id=exam_id)
 
 
+@router.get("/exams/{exam_id}/analytics")
+def analytics_page(request: Request, exam_id: int, user: TeacherUser) -> HTMLResponse:
+    return render_page(request, "teacher/exam-analytics.html", user=user, exam_id=exam_id)
+
+
 @router.get("/exams/{exam_id}/monitor")
 def monitor_page(request: Request, exam_id: int, user: TeacherUser) -> HTMLResponse:
     return render_page(request, "teacher/exam-monitor.html", user=user, exam_id=exam_id)

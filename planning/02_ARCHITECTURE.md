@@ -80,7 +80,7 @@ Create a folder only when its first file is needed.
 | `/api/monitoring` and `/ws/monitoring/{exam_id}` | Teacher | 4 |
 | `/api/analytics` | All roles, own scope | 5 |
 | `/api/certificates` | Student | 5 |
-| `/verify/{code}` (page) | Public | 5 |
+| `/verify` and `/verify/{code}` (pages) | Public | 5 |
 
 ## Access rules
 

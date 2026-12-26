@@ -1,5 +1,5 @@
 /* The live monitoring page */
-.monitor-layout { display: grid; grid-template-columns: 3fr 2fr; align-items: start; gap: var(--space-large); }
+.monitor-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: var(--space-large); }
 
 .alert-list { max-height: 60vh; overflow-y: auto; }
 .alert-list li { display: grid; padding: var(--space-small) var(--space-medium); }
@@ -11,5 +11,5 @@
 }
 
 @media (max-width: 900px) {
-  .monitor-layout { grid-template-columns: 1fr; }
+  .monitor-layout { grid-template-columns: minmax(0, 1fr); }
 }

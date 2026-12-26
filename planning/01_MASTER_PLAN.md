@@ -120,7 +120,7 @@ Six phases, built in order. Each phase leaves a working application. Progress is
 | Fullscreen cannot return by itself after a refresh | A "Resume exam" button restores it |
 | Questions change after an exam starts | Questions and exam settings lock at the first attempt |
 | Windows serves JavaScript or WASM with the wrong file type | File types are set in the application itself |
-| `localhost` in a QR code does not open on a phone | The QR uses the laptop's network address, set in `.env` |
+| `localhost` in a QR code does not open on a phone | The QR uses the laptop's network address, found automatically; `.env` can set another one |
 | College Wi-Fi blocks phone-to-laptop access | Use a phone hotspot; the code can also be typed on the verification page |
 | `passlib` clashes with newer `bcrypt` versions | Use `bcrypt` directly |
 | SQLite and MySQL behave differently | Use only portable SQLAlchemy features |

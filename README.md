@@ -2,7 +2,7 @@
 
 A web application for conducting online exams, from building the question bank to issuing certificates. It monitors students during the exam and alerts the teacher in real time.
 
-> **Status:** In development. Phases 1 to 4 are complete: login, role-based dashboards, user and subject management, the question bank with Excel/CSV import, exam creation, the exam engine, grading, results, PDF scorecards, webcam proctoring and live monitoring. Suggested marks, analytics and certificates are planned.
+> **Status:** All planned features are built (Phases 1 to 5). Sample data, final polish and demo preparation are planned (Phase 6).
 
 ## Features
 
@@ -56,7 +56,7 @@ planning/    Project plan, architecture and coding rules
 - [x] Phase 2: Question bank and exam creation
 - [x] Phase 3: Exam engine and results
 - [x] Phase 4: Proctoring and live monitoring
-- [ ] Phase 5: AI grading, analytics and certificates
+- [x] Phase 5: AI grading, analytics and certificates
 - [ ] Phase 6: Polish and demo preparation
 
 ## Setup
@@ -87,6 +87,18 @@ Requires Python 3.12. The commands are for Windows PowerShell, run from the proj
    ```
 
 4. Open http://localhost:8000.
+
+### Open a certificate QR code on a phone
+
+The phone and the computer must be in the same network, for example a phone hotspot. Start the server like this:
+
+```powershell
+.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0
+```
+
+Windows may ask to allow Python through the firewall. Other devices in the network can then open the application too, so use this only in a network you trust. Download the certificate again if the network has changed, because the QR code contains the network address.
+
+The webcam works only on `localhost` or over HTTPS, so take exams on the computer itself.
 
 ### Demo accounts
 

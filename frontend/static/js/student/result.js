@@ -21,6 +21,7 @@ function showResult(result) {
   setText("percentage", `${formatNumber(result.percentage)}%`);
   setText("rank", result.rank ? `${result.rank} of ${result.ranked_count}` : "Not ranked");
   setText("outcome", describeOutcome(result));
+  document.getElementById("certificate-link").hidden = !result.is_passed;
   document.getElementById("question-rows").replaceChildren(
     ...result.questions.map((question, index) => createRow([
       index + 1,

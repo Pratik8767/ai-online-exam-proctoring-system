@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** Phase 5 (approved by the user)
-**Next step:** 5.1
+**Current phase:** Phase 5 complete, waiting for the user's approval to start Phase 6
+**Next step:** 6.1
 
 ## Phases
 
@@ -11,7 +11,7 @@
 | 2. Question bank and exam creation | Complete | 2026-12-26 |
 | 3. Exam engine and results | Complete | 2026-12-26 |
 | 4. Proctoring and live monitoring | Complete | 2026-12-26 |
-| 5. AI grading, analytics and certificates | Not started | |
+| 5. AI grading, analytics and certificates | Complete, phone scan still to be tried | 2026-12-26 |
 | 6. Polish and demo preparation | Not started | |
 
 ## Completed steps
@@ -49,9 +49,17 @@
 | 4.6 | 2026-12-26 | Alert reached the teacher's page in 0.2 seconds |
 | 4.7 | 2026-12-26 | Automated tests and Edge browser test |
 | 4.8 | 2026-12-26 | 290 automated tests passed; Phase 1 to 3 browser tests repeated |
+| 5.1 | 2026-12-26 | Automated tests, including the 70/30 formula |
+| 5.2 | 2026-12-26 | Edge browser test: the suggestion fills the input but is not saved |
+| 5.3 | 2026-12-26 | Hand-calculated tests and Edge browser test |
+| 5.4 | 2026-12-26 | Hand-calculated tests and Edge browser test |
+| 5.5 | 2026-12-26 | PDF opened; its QR code was read by a scanner program |
+| 5.6 | 2026-12-26 | Edge browser test without login, with valid and made-up codes |
+| 5.7 | 2026-12-26 | 337 automated tests passed; Phase 1 to 4 browser tests repeated |
 
 ## Known issues
 
+- The certificate QR code was not yet scanned with a real phone.
 - Face detection was tested with a simulated camera. A test with the real webcam of the demo laptop is still needed.
 
 ## Decision log
@@ -76,9 +84,13 @@
 | 2026-12-26 | Added `reportlab` | Needed for PDF files |
 | 2026-12-26 | MediaPipe 0.10.21 instead of the newest version | Version 1.5.0 contains code that sends usage logs to a Google server |
 | 2026-12-26 | Pages may connect only to our own server (Content Security Policy) | Guarantees that camera images cannot leave the page |
+| 2026-12-26 | Certificates are issued at the first download | One simple rule, also works for older results |
+| 2026-12-26 | Added `scikit-learn`, `qrcode`, `pillow` and Chart.js 4.4.9 | Suggested marks, QR codes and charts |
 
 ## Waiting for the user
 
+- Test the webcam on the demo laptop.
+- Scan a certificate QR code with a phone.
 - Has the guide approved the topic?
 - Does the college require MySQL?
 - What is the college's report format?

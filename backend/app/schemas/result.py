@@ -22,6 +22,7 @@ class ReviewedAnswer(BaseModel):
     student_answer: str | None
     correct_answer: str
     max_marks: Decimal
+    suggested_marks: Decimal | None
     awarded_marks: Decimal | None
 
 

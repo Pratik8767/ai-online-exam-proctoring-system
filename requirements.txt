@@ -14,8 +14,13 @@ email-validator==2.4.0
 openpyxl==3.1.5
 python-multipart==0.0.37
 
-# PDF files
+# Suggested marks
+scikit-learn==1.10.0
+
+# PDF files and QR codes
 reportlab==5.2.0
+qrcode==8.3.1
+pillow==13.0.0
 
 # Security
 bcrypt==5.1.0
