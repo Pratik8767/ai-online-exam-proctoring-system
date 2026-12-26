@@ -16,6 +16,8 @@ h1 { font-size: 1.6rem; }
 h2 { font-size: 1.15rem; }
 h3 { margin: var(--space-large) 0 var(--space-medium); font-size: 1rem; }
 
+a { color: var(--color-primary-dark); }
+
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
 .muted { color: var(--color-muted); }
@@ -114,6 +116,7 @@ h3 { margin: var(--space-large) 0 var(--space-medium); font-size: 1rem; }
   color: #ffffff;
   font: inherit;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -130,6 +133,7 @@ h3 { margin: var(--space-large) 0 var(--space-medium); font-size: 1rem; }
   background: var(--color-primary-light);
   color: var(--color-primary-dark);
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .badge-success { background: var(--color-success-light); color: var(--color-success); }
@@ -201,7 +205,7 @@ dialog::backdrop { background: rgb(28 37 54 / 50%); }
 .dialog-actions { display: flex; justify-content: end; gap: var(--space-small); }
 
 /* Tables */
-.table-wrapper { overflow-x: auto; }
+.table-wrapper { margin-bottom: var(--space-medium); overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-border); text-align: left; }
 th { color: var(--color-muted); font-size: 0.9rem; }

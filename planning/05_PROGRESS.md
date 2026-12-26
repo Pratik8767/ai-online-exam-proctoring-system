@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** Phase 5 complete, waiting for the user's approval to start Phase 6
-**Next step:** 6.1
+**Current phase:** All phases complete
+**Next step:** Checks by the user (see "Waiting for the user"), then the report
 
 ## Phases
 
@@ -12,7 +12,7 @@
 | 3. Exam engine and results | Complete | 2026-12-26 |
 | 4. Proctoring and live monitoring | Complete | 2026-12-26 |
 | 5. AI grading, analytics and certificates | Complete, phone scan still to be tried | 2026-12-26 |
-| 6. Polish and demo preparation | Not started | |
+| 6. Polish and demo preparation | Complete, checks on real devices still to be done | 2026-12-26 |
 
 ## Completed steps
 
@@ -56,9 +56,17 @@
 | 5.5 | 2026-12-26 | PDF opened; its QR code was read by a scanner program |
 | 5.6 | 2026-12-26 | Edge browser test without login, with valid and made-up codes |
 | 5.7 | 2026-12-26 | 337 automated tests passed; Phase 1 to 4 browser tests repeated |
+| 6.1 | 2026-12-26 | 5 automated tests; sample exams go through the real services |
+| 6.2 | 2026-12-26 | Screenshots of the main pages checked; browser tests of Phases 1 to 5 repeated |
+| 6.3 | 2026-12-26 | A test proves that every page and API has a role check; packages scanned with `pip-audit` |
+| 6.4 | 2026-12-26 | Setup from the README in a fresh folder |
+| 6.5 | 2026-12-26 | `start.bat` and `reset-demo.bat` run in a fresh folder |
+| 6.6 | 2026-12-26 | Full demo run twice in a row with a simulated camera; the browser was blocked from the internet |
 
 ## Known issues
 
+- `pip-audit` reports CVE-2026-137940 in Pillow 13.0.0 and no fixed version exists yet. It affects only `ImageMath`, which this project does not use.
+- The rehearsal blocked the internet in the browser, not on the whole laptop. Try the demo once with Wi-Fi turned off.
 - The certificate QR code was not yet scanned with a real phone.
 - Face detection was tested with a simulated camera. A test with the real webcam of the demo laptop is still needed.
 
@@ -86,10 +94,13 @@
 | 2026-12-26 | Pages may connect only to our own server (Content Security Policy) | Guarantees that camera images cannot leave the page |
 | 2026-12-26 | Certificates are issued at the first download | One simple rule, also works for older results |
 | 2026-12-26 | Added `scikit-learn`, `qrcode`, `pillow` and Chart.js 4.4.9 | Suggested marks, QR codes and charts |
+| 2026-12-26 | Sample data is added only to a database without exams | Real data is never mixed with made-up data |
+| 2026-12-26 | The application opens only on this computer unless `--lan` is used | Demo passwords are public |
 
 ## Waiting for the user
 
 - Test the webcam on the demo laptop.
+- Do the demo once with Wi-Fi turned off.
 - Scan a certificate QR code with a phone.
 - Has the guide approved the topic?
 - Does the college require MySQL?

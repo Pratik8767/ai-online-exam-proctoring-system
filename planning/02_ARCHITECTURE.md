@@ -32,7 +32,7 @@ MCA_major_project/
 │   │   ├── pages/            Routes that return HTML pages
 │   │   ├── services/         Business rules
 │   │   └── websocket/        Live monitoring connections
-│   ├── scripts/              seed.py
+│   ├── scripts/              start.py, seed.py, sample_exams.py and sample_data/
 │   ├── tests/
 │   └── data/                 SQLite file (not in git)
 └── frontend/

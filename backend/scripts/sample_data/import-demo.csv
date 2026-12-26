@@ -1,0 +1,5 @@
+subject_code,topic,difficulty,type,question,option_a,option_b,option_c,option_d,option_e,option_f,correct_answer,tolerance,model_answer,keywords
+DBMS,Indexing,easy,single_choice,What is the main purpose of an index?,Faster searching,Stronger passwords,Smaller tables,Automatic backup,,,A,,,
+DBMS,Indexing,medium,true_false,An index can make INSERT operations slower.,,,,,,,True,,,
+DBMS,Indexing,medium,multiple_choice,Which data structures are commonly used for indexes?,B+ tree,Hash table,Stack,Queue,,,"A,B",,,
+DBMS,Indexing,hard,descriptive,What is a clustered index?,,,,,,,,,A clustered index decides the physical order of the rows in a table. A table can have only one clustered index.,"physical order, rows, one"

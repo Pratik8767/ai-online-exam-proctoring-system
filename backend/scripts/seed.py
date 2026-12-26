@@ -1,8 +1,9 @@
-"""Adds demo accounts and subjects.
+"""Adds demo accounts, subjects and, if wanted, sample exams.
 
 Run from the project root:
-    python backend/scripts/seed.py            Add missing demo data
-    python backend/scripts/seed.py --reset    Delete ALL data first, then add demo data
+    python backend/scripts/seed.py             Add missing demo accounts and subjects
+    python backend/scripts/seed.py --sample    Also add made-up students, questions and exams
+    python backend/scripts/seed.py --reset     Delete ALL data first (works with --sample)
 """
 
 import argparse
@@ -20,6 +21,7 @@ from app.models import Subject, User, UserRole  # noqa: E402
 from app.schemas.subject import SubjectCreate  # noqa: E402
 from app.schemas.user import UserCreate  # noqa: E402
 from app.services import subject_service, user_service  # noqa: E402
+from sample_exams import add_sample_data  # noqa: E402
 
 DEMO_USERS = [
     ("Demo Admin", "admin@example.com", "Admin@123", UserRole.ADMIN),
@@ -31,6 +33,12 @@ DEMO_SUBJECTS = [
     ("Operating Systems", "OS"),
     ("Python Programming", "PY"),
 ]
+
+
+def get_user(db: Session, role: UserRole) -> User:
+    """Return the demo account of the role."""
+    email = next(email for _name, email, _password, user_role in DEMO_USERS if user_role == role)
+    return db.scalar(select(User).where(User.email == email))
 
 
 def add_demo_data(db: Session) -> None:
@@ -47,6 +55,7 @@ def add_demo_data(db: Session) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Add demo data")
     parser.add_argument("--reset", action="store_true", help="delete ALL existing data first")
+    parser.add_argument("--sample", action="store_true", help="add sample questions and exams")
     arguments = parser.parse_args()
 
     create_tables()
@@ -55,6 +64,10 @@ def main() -> None:
         create_tables()
     with SessionLocal() as db:
         add_demo_data(db)
+        if arguments.sample:
+            teacher, student = get_user(db, UserRole.TEACHER), get_user(db, UserRole.STUDENT)
+            is_added = add_sample_data(db, teacher, student)
+            print("Sample exams added." if is_added else "Exams already exist, no sample added.")
 
     print("Demo accounts:")
     for _name, email, password, role in DEMO_USERS:

@@ -4,10 +4,21 @@
 {% block scripts %}<script type="module" src="/static/js/teacher/dashboard.js"></script>{% endblock %}
 {% block content %}
 <h1>Teacher dashboard</h1>
-{{ profile_card(user) }}
-<section class="card">
-  <h2>Subjects</h2>
-  <ul class="plain-list" id="subject-list"></ul>
-  <p class="muted" id="subject-status">Loading…</p>
+<section class="stats" aria-label="My exams">
+  <div class="card stat"><span>Drafts</span><strong id="draft-count">…</strong></div>
+  <div class="card stat"><span>Upcoming</span><strong id="upcoming-count">…</strong></div>
+  <div class="card stat"><span>Open now</span><strong id="live-count">…</strong></div>
+  <div class="card stat"><span>Results published</span><strong id="published-count">…</strong></div>
 </section>
+<section class="card">
+  <h2>Open or waiting for results</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Exam</th><th>Subject</th><th>Closes</th><th>Status</th><th></th></tr></thead>
+      <tbody id="exam-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="table-status">Loading…</p>
+</section>
+{{ profile_card(user) }}
 {% endblock %}

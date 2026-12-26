@@ -28,6 +28,21 @@ from app.routers import (
 )
 from app.websocket import monitoring_socket
 
+ROUTER_MODULES = (
+    auth,
+    users,
+    subjects,
+    questions,
+    exams,
+    attempts,
+    monitoring,
+    reviews,
+    results,
+    analytics,
+    certificates,
+)
+PAGE_MODULES = (public, admin, teacher, student)
+
 # Windows may map .js to text/plain, and browsers then refuse to run the scripts.
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("text/javascript", ".mjs")
@@ -48,21 +63,9 @@ register_error_handlers(app)
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
 
-for api_module in (
-    auth,
-    users,
-    subjects,
-    questions,
-    exams,
-    attempts,
-    monitoring,
-    reviews,
-    results,
-    analytics,
-    certificates,
-):
+for api_module in ROUTER_MODULES:
     app.include_router(api_module.router)
 app.include_router(monitoring_socket.router)
 
-for page_module in (public, admin, teacher, student):
+for page_module in PAGE_MODULES:
     app.include_router(page_module.router, include_in_schema=False)

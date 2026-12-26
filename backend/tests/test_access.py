@@ -1,8 +1,11 @@
 """Role checks on every page and API."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
+from app.main import PAGE_MODULES, ROUTER_MODULES
 from app.models import UserRole
 from conftest import LoginAs
 
@@ -72,6 +75,35 @@ APIS = [
     ("GET", "/api/analytics/overview", {ADMIN}),
     ("GET", "/api/results/1/scorecard", {STUDENT}),
 ]
+# Open to visitors, or to every role. Their own tests check them.
+OTHER_ADDRESSES = {
+    "/", "/login", "/verify", "/verify/{code}",
+    "/api/auth/login", "/api/auth/logout", "/api/auth/me",
+}  # fmt: skip
+
+
+def test_every_address_has_a_role_check_test() -> None:
+    """A new page or API cannot be forgotten in the lists above."""
+    tested = [("GET", path) for path, _ in PAGES] + [(method, path) for method, path, _ in APIS]
+    operations = [
+        (method.upper(), path)
+        for path, methods in find_addresses().items()
+        for method in methods
+        if path not in OTHER_ADDRESSES
+    ]
+    assert len(operations) == len(tested)
+    for method, path in operations:
+        pattern = re.sub(r"{\w+}", r"\\d+", path)
+        assert any(method == m and re.fullmatch(pattern, p) for m, p in tested), (method, path)
+
+
+def find_addresses() -> dict[str, set[str]]:
+    """Return every page and API of the application with its methods."""
+    addresses: dict[str, set[str]] = {}
+    for module in (*ROUTER_MODULES, *PAGE_MODULES):
+        for route in module.router.routes:
+            addresses.setdefault(route.path, set()).update(route.methods)
+    return addresses
 
 
 @pytest.mark.parametrize("role", list(UserRole))

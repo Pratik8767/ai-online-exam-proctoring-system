@@ -2,7 +2,7 @@
 
 A web application for conducting online exams, from building the question bank to issuing certificates. It monitors students during the exam and alerts the teacher in real time.
 
-> **Status:** All planned features are built (Phases 1 to 5). Sample data, final polish and demo preparation are planned (Phase 6).
+> **Status:** All six development phases are complete.
 
 ## Features
 
@@ -57,46 +57,43 @@ planning/    Project plan, architecture and coding rules
 - [x] Phase 3: Exam engine and results
 - [x] Phase 4: Proctoring and live monitoring
 - [x] Phase 5: AI grading, analytics and certificates
-- [ ] Phase 6: Polish and demo preparation
+- [x] Phase 6: Polish and demo preparation
 
 ## Setup
 
-Requires Python 3.12. The commands are for Windows PowerShell, run from the project folder.
+Requires Windows and Python 3.12. The first run needs the internet to install the packages. Later runs work offline.
 
-1. Create the environment and install the packages:
+Double-click `start.bat`, or run it in PowerShell from the project folder:
 
-   ```powershell
-   py -3.12 -m venv .venv
-   .venv\Scripts\python -m pip install -r requirements.txt
-   ```
+```powershell
+.\start.bat
+```
 
-2. Create the settings file:
+It creates the environment and the `.env` file with a new secret key, adds sample data and starts the server. Then open http://localhost:8000. Press `Ctrl+C` to stop.
 
-   ```powershell
-   Copy-Item .env.example .env
-   .venv\Scripts\python -c "import secrets; print(secrets.token_hex(32))"
-   ```
+| Command | Purpose |
+|---|---|
+| `.\start.bat` | Start for this computer only |
+| `.\start.bat --lan` | Also allow other devices in the network, for example to scan a certificate QR code with a phone |
+| `.\start.bat --port 8001` | Use another port |
+| `.\reset-demo.bat` | Delete **all** data and add the sample data again |
 
-   Paste the printed value after `SECRET_KEY=` in `.env`.
+Sample data is added only while the database has no exams. The students, exams and results in it are made up.
 
-3. Add the demo data and start the server:
+<details>
+<summary>Setup without the script</summary>
 
-   ```powershell
-   .venv\Scripts\python backend\scripts\seed.py
-   .venv\Scripts\python -m uvicorn app.main:app --app-dir backend
-   ```
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python backend\scripts\start.py
+```
 
-4. Open http://localhost:8000.
+</details>
 
 ### Open a certificate QR code on a phone
 
-The phone and the computer must be in the same network, for example a phone hotspot. Start the server like this:
-
-```powershell
-.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0
-```
-
-Windows may ask to allow Python through the firewall. Other devices in the network can then open the application too, so use this only in a network you trust. Download the certificate again if the network has changed, because the QR code contains the network address.
+The phone and the computer must be in the same network, for example a phone hotspot. Start with `--lan`. Windows may ask to allow Python through the firewall. Others in the network can then open the application too, so use this only in a network you trust. Download the certificate again if the network has changed, because the QR code contains the network address.
 
 The webcam works only on `localhost` or over HTTPS, so take exams on the computer itself.
 
@@ -109,6 +106,8 @@ For local use only. Change these passwords before using the system for real.
 | Admin | admin@example.com | Admin@123 |
 | Teacher | teacher@example.com | Teacher@123 |
 | Student | student@example.com | Student@123 |
+
+The [demo guide](planning/06_DEMO_GUIDE.md) shows every feature step by step.
 
 ### Run the tests
 

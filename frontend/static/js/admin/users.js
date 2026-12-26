@@ -1,4 +1,5 @@
 import { api } from "../common/api.js";
+import { formatLabel } from "../common/format.js";
 import {
   createButton, createElement, createRow, createStatusBadge, debounce,
   hideMessage, runWithDisabledSubmit, showMessage,
@@ -36,7 +37,7 @@ function createUserRow(user) {
     createButton("Edit", () => openDialog(user)),
     createButton(user.is_active ? "Deactivate" : "Activate", () => toggleActive(user)),
   ]);
-  const role = createElement("span", { text: user.role, className: "badge" });
+  const role = createElement("span", { text: formatLabel(user.role), className: "badge" });
   return createRow([user.full_name, user.email, role, createStatusBadge(user.is_active), actions]);
 }
 

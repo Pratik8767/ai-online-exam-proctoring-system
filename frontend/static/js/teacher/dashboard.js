@@ -1,20 +1,56 @@
+/** Counts of the teacher's exams, and the exams that need attention. */
+
 import { api } from "../common/api.js";
-import { createElement, showMessage } from "../common/ui.js";
+import { createExamBadge } from "../common/exam-badges.js";
+import { formatDateTime } from "../common/format.js";
+import { createElement, createRow, showMessage } from "../common/ui.js";
 
-const list = document.getElementById("subject-list");
-const status = document.getElementById("subject-status");
+const COUNT_IDS = ["draft-count", "upcoming-count", "live-count", "published-count"];
 
-async function loadSubjects() {
+const tableStatus = document.getElementById("table-status");
+
+function createLinkButton(text, address) {
+  const link = createElement("a", { text, className: "button button-secondary" });
+  link.href = address;
+  return link;
+}
+
+function createExamRow(exam) {
+  const page = exam.timing === "live" ? "monitor" : "results";
+  return createRow([
+    exam.title,
+    exam.subject_name,
+    formatDateTime(exam.ends_at),
+    createExamBadge(exam),
+    createLinkButton(page === "monitor" ? "Monitor" : "Results", `/teacher/exams/${exam.id}/${page}`),
+  ]);
+}
+
+function showExams(exams) {
+  const published = exams.filter((exam) => exam.status === "published");
+  const counts = [
+    exams.filter((exam) => exam.status === "draft").length,
+    published.filter((exam) => exam.timing === "upcoming").length,
+    published.filter((exam) => exam.timing === "live").length,
+    exams.filter((exam) => exam.status === "results_published").length,
+  ];
+  COUNT_IDS.forEach((id, index) => {
+    document.getElementById(id).textContent = counts[index];
+  });
+
+  const active = published.filter((exam) => exam.timing !== "upcoming");
+  document.getElementById("exam-rows").replaceChildren(...active.map(createExamRow));
+  tableStatus.textContent = active.length ? "" : "No exam is open or waiting for results.";
+}
+
+async function loadPage() {
   try {
-    const subjects = await api.get("/subjects");
-    const items = subjects.map((subject) =>
-      createElement("li", { text: `${subject.code}: ${subject.name}` }));
-    list.replaceChildren(...items);
-    status.textContent = subjects.length ? "" : "No subjects have been added yet.";
+    showExams(await api.get("/exams"));
   } catch (error) {
-    status.textContent = "Subjects could not be loaded.";
+    COUNT_IDS.forEach((id) => { document.getElementById(id).textContent = "–"; });
+    tableStatus.textContent = "Exams could not be loaded.";
     showMessage(error.message, "error");
   }
 }
 
-loadSubjects();
+loadPage();

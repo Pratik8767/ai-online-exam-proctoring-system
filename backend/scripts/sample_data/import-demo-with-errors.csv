@@ -1,0 +1,4 @@
+subject_code,topic,difficulty,type,question,option_a,option_b,option_c,option_d,option_e,option_f,correct_answer,tolerance,model_answer,keywords
+DBMS,Views,easy,true_false,A view can hide some columns of a table.,,,,,,,True,,,
+DBMS,Views,easy,single_choice,What is a view?,A virtual table,A backup file,,,,,D,,,
+XYZ,Views,easy,true_false,A view is always stored as a copy of the data.,,,,,,,False,,,

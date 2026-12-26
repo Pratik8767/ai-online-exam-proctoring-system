@@ -1,0 +1,27 @@
+{
+  "What is normalization and why is it used?": [
+    "Normalization is the process of organizing database tables to reduce data redundancy. Large tables are divided into smaller related tables, which avoids insertion, update and deletion anomalies.",
+    "Normalization divides tables into smaller tables so that data is not repeated.",
+    "It is used to make the database normal and fast."
+  ],
+  "Explain what a database transaction is.": [
+    "A transaction is a group of operations executed as one single unit. Either all operations are committed or all are rolled back, so the database stays consistent.",
+    "A transaction is a set of operations on the database that run together as a unit.",
+    "A transaction is when we send money from a bank."
+  ],
+  "Explain the difference between a process and a thread.": [
+    "A process is a program in execution with its own memory. A thread is a smaller unit inside a process and shares its memory, so switching between threads is faster.",
+    "A process has its own memory but a thread shares the memory of the process.",
+    "Both are used to run programs on the computer."
+  ],
+  "What is virtual memory?": [
+    "Virtual memory lets a process run even if it is not completely in main memory. Part of the disk is used, and pages are loaded into RAM when they are needed.",
+    "Virtual memory uses the disk as extra memory when the RAM is full.",
+    "It is the memory that is inside the computer."
+  ],
+  "Why are functions used in a program?": [
+    "Functions divide a program into small reusable blocks of code. They avoid repeated code and make the program easier to read, test and maintain.",
+    "Functions are used so that we can use the same code again.",
+    "Functions are used to print the output."
+  ]
+}

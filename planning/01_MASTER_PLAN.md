@@ -132,3 +132,4 @@ Six phases, built in order. Each phase leaves a working application. Progress is
 - Text similarity compares words, not full meaning, so a correct answer in different words may get a low suggestion.
 - PDFs support English text only.
 - Live monitoring runs on one server process.
+- Repeated wrong logins are not limited. A public installation would need this.

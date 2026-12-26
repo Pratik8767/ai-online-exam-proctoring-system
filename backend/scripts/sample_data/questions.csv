@@ -1,0 +1,37 @@
+subject_code,topic,difficulty,type,question,option_a,option_b,option_c,option_d,option_e,option_f,correct_answer,tolerance,model_answer,keywords
+DBMS,Keys,easy,single_choice,Which key uniquely identifies each row of a table?,Primary key,Foreign key,Partial key,Search key,,,A,,,
+DBMS,Keys,medium,multiple_choice,Which statements about a primary key are correct?,Its values are unique,It can contain NULL,A table has at most one,It may use more than one column,,,"A,C,D",,,
+DBMS,Keys,easy,true_false,A foreign key can refer to the primary key of another table.,,,,,,,True,,,
+DBMS,Keys,hard,numerical,"A relation R(A, B, C) has A as its only candidate key. How many superkeys does it have?",,,,,,,4,0,,
+DBMS,Normalization,easy,single_choice,Which normal form requires every column to hold only atomic values?,1NF,2NF,3NF,BCNF,,,A,,,
+DBMS,Normalization,medium,single_choice,Which dependency is removed when a 2NF table is changed to 3NF?,Partial dependency,Transitive dependency,Multivalued dependency,Join dependency,,,B,,,
+DBMS,Normalization,medium,true_false,Every table in BCNF is also in 3NF.,,,,,,,True,,,
+DBMS,Normalization,hard,descriptive,What is normalization and why is it used?,,,,,,,,,Normalization is the process of organizing the columns and tables of a database to reduce data redundancy. It divides large tables into smaller related tables and avoids insertion update and deletion anomalies.,"redundancy, tables, anomalies"
+DBMS,SQL joins,easy,single_choice,Which join returns only the rows that match in both tables?,INNER JOIN,LEFT JOIN,RIGHT JOIN,FULL JOIN,,,A,,,
+DBMS,SQL joins,medium,single_choice,What does a LEFT JOIN put in the right table's columns when there is no match?,Zero,NULL,An empty text,The row is removed,,,B,,,
+DBMS,SQL joins,medium,numerical,Table A has 4 rows and table B has 5 rows. How many rows does A CROSS JOIN B return?,,,,,,,20,0,,
+DBMS,SQL joins,hard,true_false,A table can be joined with itself.,,,,,,,True,,,
+DBMS,Transactions,easy,single_choice,What does the letter A stand for in ACID?,Accuracy,Atomicity,Availability,Authority,,,B,,,
+DBMS,Transactions,medium,multiple_choice,Which commands end a transaction?,COMMIT,SELECT,ROLLBACK,INSERT,,,"A,C",,,
+DBMS,Transactions,medium,true_false,Durability means that committed changes survive a system failure.,,,,,,,True,,,
+DBMS,Transactions,hard,descriptive,Explain what a database transaction is.,,,,,,,,,A transaction is a group of database operations that is executed as one single unit. Either all operations are committed or all are rolled back so the database stays consistent.,"operations, unit, committed, rolled back"
+OS,Processes,easy,single_choice,What is a process?,A program in execution,A file on the disk,A hardware device,A type of memory,,,A,,,
+OS,Processes,medium,true_false,Threads of the same process share the same address space.,,,,,,,True,,,
+OS,Processes,hard,descriptive,Explain the difference between a process and a thread.,,,,,,,,,A process is a program in execution with its own memory. A thread is a smaller unit of execution inside a process and shares the memory of that process. Switching between threads is faster than switching between processes.,"execution, memory, shares, faster"
+OS,Scheduling,easy,single_choice,Which scheduling method gives each process a fixed time slice in turn?,First come first served,Round robin,Shortest job first,Priority scheduling,,,B,,,
+OS,Scheduling,medium,numerical,"Three processes arrive together with burst times 5, 3 and 1 ms and run in this order. What is the average waiting time in ms?",,,,,,,4.33,0.01,,
+OS,Scheduling,medium,multiple_choice,Which of these are CPU scheduling algorithms?,Round robin,Shortest job first,Paging,Priority scheduling,,,"A,B,D",,,
+OS,Memory,easy,single_choice,What is the fixed-size block of physical memory called in paging?,Frame,Segment,Sector,Cluster,,,A,,,
+OS,Memory,medium,numerical,How many pages of 4 KB are needed for a process of 18 KB?,,,,,,,5,0,,
+OS,Memory,hard,descriptive,What is virtual memory?,,,,,,,,,Virtual memory is a technique that lets a process run even if it is not completely in main memory. It uses part of the disk and loads pages into RAM when they are needed.,"disk, pages, main memory"
+OS,Deadlock,easy,true_false,A deadlock can occur only when processes wait for each other in a circle.,,,,,,,True,,,
+OS,Deadlock,medium,multiple_choice,Which of these are necessary conditions for a deadlock?,Mutual exclusion,Hold and wait,Preemption,Circular wait,,,"A,B,D",,,
+OS,Deadlock,medium,single_choice,Which algorithm is used to avoid deadlocks?,Banker's algorithm,LRU algorithm,Round robin,Binary search,,,A,,,
+PY,Basics,easy,single_choice,Which of these data types cannot be changed after it is created?,list,dict,tuple,set,,,C,,,
+PY,Basics,easy,numerical,What is the value of 17 // 5 in Python?,,,,,,,3,0,,
+PY,Basics,medium,true_false,"In Python, indentation is part of the syntax.",,,,,,,True,,,
+PY,Basics,medium,multiple_choice,Which values are treated as False in a Python condition?,0,An empty list,The text 'False',None,,,"A,B,D",,,
+PY,Functions,easy,single_choice,Which keyword defines a normal function?,def,func,function,define,,,A,,,
+PY,Functions,medium,single_choice,What does a function return if it has no return statement?,0,None,False,An error,,,B,,,
+PY,Functions,medium,true_false,A lambda function can contain several statements.,,,,,,,False,,,
+PY,Functions,hard,descriptive,Why are functions used in a program?,,,,,,,,,Functions divide a program into small reusable blocks of code. They avoid repeated code and make the program easier to read test and maintain.,"reusable, repeated, test, maintain"
