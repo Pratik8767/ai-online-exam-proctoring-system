@@ -1,0 +1,43 @@
+{% extends "dashboard-layout.html" %}
+{% from "macros.html" import question_type_options %}
+{% block title %}Questions{% endblock %}
+{% block scripts %}
+<script type="module" src="/static/js/teacher/questions.js"></script>
+<script type="module" src="/static/js/teacher/question-import.js"></script>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Question bank</h1>
+  <div class="row-actions">
+    <button class="button button-secondary" id="import-button" type="button">Import from file</button>
+    <button class="button" id="add-button" type="button">Add question</button>
+  </div>
+</div>
+<section class="card">
+  <form class="filters" id="filter-form">
+    <label>Search <input name="search" type="search" placeholder="Question or topic"></label>
+    <label>Subject <select name="subject_id"><option value="">All subjects</option></select></label>
+    <label>Type
+      <select name="type"><option value="">All types</option>{{ question_type_options() }}</select>
+    </label>
+    <label>Difficulty
+      <select name="difficulty">
+        <option value="">All levels</option>
+        <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+      </select>
+    </label>
+    <label class="check-label"><input name="only_mine" type="checkbox"> Only my questions</label>
+  </form>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Question</th><th>Subject</th><th>Topic</th><th>Type</th><th>Difficulty</th><th>Actions</th></tr></thead>
+      <tbody id="question-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="table-status">Loading…</p>
+  <div class="pager" id="pager"></div>
+</section>
+
+{% include "teacher/question-dialog.html" %}
+{% include "teacher/import-dialog.html" %}
+{% endblock %}

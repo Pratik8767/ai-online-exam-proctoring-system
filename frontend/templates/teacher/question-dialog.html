@@ -1,0 +1,39 @@
+<dialog class="wide-dialog" id="question-dialog" aria-labelledby="dialog-title">
+  <form id="question-form">
+    <h2 id="dialog-title">Add question</h2>
+    <p class="message" id="dialog-message" role="alert" hidden></p>
+    <div class="form-grid">
+      <label>Subject <select name="subject_id" required></select></label>
+      <label>Topic <input name="topic" maxlength="100" required></label>
+      <label>Type <select name="type">{{ question_type_options() }}</select></label>
+      <label>Difficulty
+        <select name="difficulty">
+          <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+        </select>
+      </label>
+    </div>
+    <label>Question <textarea name="text" rows="3" maxlength="5000" required></textarea></label>
+
+    <fieldset id="choice-fields">
+      <legend>Options</legend>
+      <p class="muted">Tick the correct answer. Leave unused options empty.</p>
+      <div id="option-rows"></div>
+    </fieldset>
+    <label id="true-false-fields">Correct answer
+      <select name="true_false_answer"><option>True</option><option>False</option></select>
+    </label>
+    <div class="form-grid" id="numerical-fields">
+      <label>Correct number <input name="numeric_answer" type="number" step="any"></label>
+      <label>Accepted difference (+/-) <input name="numeric_tolerance" type="number" step="any" min="0"></label>
+    </div>
+    <div id="descriptive-fields">
+      <label>Model answer <textarea name="model_answer" rows="4" maxlength="10000"></textarea></label>
+      <label>Keywords, separated by commas <input name="keywords"></label>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-button" type="button">Cancel</button>
+      <button class="button" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>

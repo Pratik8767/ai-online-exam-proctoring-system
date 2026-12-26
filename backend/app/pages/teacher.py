@@ -12,3 +12,19 @@ router = APIRouter(prefix="/teacher")
 @router.get("/dashboard")
 def dashboard(request: Request, user: TeacherUser) -> HTMLResponse:
     return render_page(request, "teacher/dashboard.html", user=user)
+
+
+@router.get("/questions")
+def questions_page(request: Request, user: TeacherUser) -> HTMLResponse:
+    return render_page(request, "teacher/questions.html", user=user)
+
+
+@router.get("/exams")
+def exams_page(request: Request, user: TeacherUser) -> HTMLResponse:
+    return render_page(request, "teacher/exams.html", user=user)
+
+
+@router.get("/exams/{exam_id}")
+def exam_page(request: Request, exam_id: int, user: TeacherUser) -> HTMLResponse:
+    """Show the exam editor. The API checks that the exam belongs to the teacher."""
+    return render_page(request, "teacher/exam-detail.html", user=user, exam_id=exam_id)

@@ -4,6 +4,7 @@ import os
 import tempfile
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 
 # These must be set before the application is imported.
 TEST_FOLDER = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -18,9 +19,10 @@ from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core.database import Base, SessionLocal, create_tables, engine  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import User, UserRole  # noqa: E402
+from app.models import Subject, User, UserRole  # noqa: E402
+from app.schemas.subject import SubjectCreate  # noqa: E402
 from app.schemas.user import UserCreate  # noqa: E402
-from app.services import user_service  # noqa: E402
+from app.services import subject_service, user_service  # noqa: E402
 
 PASSWORD = "Password@123"
 LoginAs = Callable[[UserRole], TestClient]
@@ -79,3 +81,33 @@ def login_as(users: dict[UserRole, User]) -> LoginAs:
         return role_client
 
     return create_client
+
+
+@pytest.fixture
+def subject(db: Session) -> Subject:
+    return subject_service.create_subject(db, SubjectCreate(name="Networks", code="CN"))
+
+
+@pytest.fixture
+def other_teacher(users: dict[UserRole, User], db: Session) -> TestClient:
+    """A second teacher, for ownership checks."""
+    data = UserCreate(
+        full_name="Other", email="other@example.com", password=PASSWORD, role=UserRole.TEACHER
+    )
+    user_service.create_user(db, data)
+    client = TestClient(app, follow_redirects=False)
+    assert login(client, data.email, PASSWORD).status_code == 200
+    return client
+
+
+def make_question(subject_id: int, **changes: Any) -> dict[str, Any]:
+    """Return valid input for a single-choice question."""
+    question = {
+        "subject_id": subject_id,
+        "topic": "Basics",
+        "difficulty": "easy",
+        "type": "single_choice",
+        "text": "How many layers does the OSI model have?",
+        "options": [{"text": "7", "is_correct": True}, {"text": "5"}],
+    }
+    return question | changes

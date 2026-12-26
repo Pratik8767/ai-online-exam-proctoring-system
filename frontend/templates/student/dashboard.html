@@ -1,7 +1,18 @@
 {% extends "dashboard-layout.html" %}
 {% from "macros.html" import profile_card %}
 {% block title %}Student dashboard{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/student/dashboard.js"></script>{% endblock %}
 {% block content %}
 <h1>Student dashboard</h1>
+<section class="card">
+  <h2>My exams</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Exam</th><th>Subject</th><th>Opens</th><th>Closes</th><th>Duration</th><th>Marks</th><th>Status</th></tr></thead>
+      <tbody id="exam-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="table-status">Loading…</p>
+</section>
 {{ profile_card(user) }}
 {% endblock %}

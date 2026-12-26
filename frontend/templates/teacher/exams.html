@@ -1,0 +1,30 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Exams{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/teacher/exams.js"></script>{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>My exams</h1>
+  <button class="button" id="add-button" type="button">Create exam</button>
+</div>
+<section class="card">
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Title</th><th>Subject</th><th>Opens</th><th>Closes</th><th>Questions</th><th>Students</th><th>Status</th></tr></thead>
+      <tbody id="exam-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="table-status">Loading…</p>
+</section>
+
+<dialog class="wide-dialog" id="exam-dialog" aria-labelledby="dialog-title">
+  <form id="exam-form">
+    <h2 id="dialog-title">Create exam</h2>
+    <p class="message" id="dialog-message" role="alert" hidden></p>
+    {% include "teacher/exam-form-fields.html" %}
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-button" type="button">Cancel</button>
+      <button class="button" type="submit">Create</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

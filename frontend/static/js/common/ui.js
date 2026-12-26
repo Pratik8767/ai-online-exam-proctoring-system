@@ -50,3 +50,29 @@ export async function runWithDisabledSubmit(form, action) {
     button.disabled = false;
   }
 }
+
+/** Fill a select box with options, keeping any placeholder it already has. */
+export function addSelectOptions(select, items, getLabel) {
+  select.append(...items.map((item) => new Option(getLabel(item), item.id)));
+}
+
+/** Show Previous and Next buttons when there is more than one page. */
+export function updatePager(container, { page, pageSize, total }, onChange) {
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  container.hidden = pageCount === 1;
+  const previous = createButton("Previous", () => onChange(page - 1));
+  const next = createButton("Next", () => onChange(page + 1));
+  previous.disabled = page <= 1;
+  next.disabled = page >= pageCount;
+  const label = createElement("span", { text: `Page ${page} of ${pageCount}` });
+  container.replaceChildren(previous, label, next);
+}
+
+/** Wait until the user stops typing before running the action. */
+export function debounce(action, delay = 300) {
+  let timer = null;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(action, delay);
+  };
+}

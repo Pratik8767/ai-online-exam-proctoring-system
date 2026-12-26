@@ -1,10 +1,8 @@
 import { api } from "../common/api.js";
 import {
-  createButton, createElement, createRow, createStatusBadge,
+  createButton, createElement, createRow, createStatusBadge, debounce,
   hideMessage, runWithDisabledSubmit, showMessage,
 } from "../common/ui.js";
-
-const SEARCH_DELAY_MS = 300;
 
 const rows = document.getElementById("user-rows");
 const tableStatus = document.getElementById("table-status");
@@ -14,7 +12,6 @@ const form = document.getElementById("user-form");
 
 let editedUser = null;
 let latestLoad = 0;
-let searchTimer = null;
 
 async function loadUsers() {
   const loadNumber = ++latestLoad;
@@ -102,9 +99,6 @@ form.addEventListener("submit", (event) => {
   runWithDisabledSubmit(form, saveUser);
 });
 filterForm.addEventListener("submit", (event) => event.preventDefault());
-filterForm.addEventListener("input", () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(loadUsers, SEARCH_DELAY_MS);
-});
+filterForm.addEventListener("input", debounce(loadUsers));
 
 loadUsers();

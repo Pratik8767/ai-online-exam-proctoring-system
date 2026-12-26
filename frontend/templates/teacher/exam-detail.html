@@ -1,0 +1,72 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Exam{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/teacher/exam-detail.js"></script>{% endblock %}
+{% block content %}
+<p><a href="/teacher/exams">← All exams</a></p>
+<p class="muted" id="exam-loading">Loading…</p>
+<div id="exam-editor" data-exam-id="{{ exam_id }}" hidden>
+  <div class="page-header">
+    <div>
+      <h1 id="exam-title"></h1>
+      <p><span id="exam-badges"></span> <span class="muted" id="exam-summary"></span></p>
+    </div>
+    <div class="row-actions">
+      <button class="button button-secondary" id="delete-button" type="button">Delete</button>
+      <button class="button button-secondary" id="unpublish-button" type="button">Move to draft</button>
+      <button class="button" id="publish-button" type="button">Publish</button>
+    </div>
+  </div>
+  <p class="muted" id="locked-note">Settings and questions are locked because the exam is published.</p>
+
+  <section class="card">
+    <h2>1. Settings</h2>
+    <form id="exam-form">
+      <fieldset class="plain-fieldset" id="settings-fields">
+        {% include "teacher/exam-form-fields.html" %}
+        <button class="button" type="submit">Save settings</button>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. Questions</h2>
+    <form id="selected-form">
+      <fieldset class="plain-fieldset" id="question-fields">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Question</th><th>Type</th><th>Marks</th><th>Negative marks</th><th></th></tr></thead>
+            <tbody id="selected-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="selected-status"></p>
+        <button class="button" type="submit">Save questions</button>
+      </fieldset>
+    </form>
+    <div id="question-picker">
+      <h3>Add from the question bank</h3>
+      <label>Search <input id="picker-search" type="search" placeholder="Question or topic"></label>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Question</th><th>Topic</th><th>Type</th><th>Difficulty</th><th></th></tr></thead>
+          <tbody id="picker-rows"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="picker-status"></p>
+      <div class="pager" id="picker-pager"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Students</h2>
+    <form id="student-form">
+      <fieldset class="plain-fieldset" id="student-fields">
+        <label>Search <input id="student-search" type="search" placeholder="Name or email"></label>
+        <label class="check-label"><input id="select-all" type="checkbox"> Select all shown</label>
+        <div class="check-list" id="student-list"></div>
+        <p class="muted" id="student-status"></p>
+        <button class="button" type="submit">Save students</button>
+      </fieldset>
+    </form>
+  </section>
+</div>
+{% endblock %}

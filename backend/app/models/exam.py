@@ -8,6 +8,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, UtcDateTime, utc_now
 from app.models.enums import ExamStatus, enum_column
+from app.models.question import Question
+from app.models.subject import Subject
+from app.models.user import User
 
 
 class Exam(Base):
@@ -28,7 +31,10 @@ class Exam(Base):
     status: Mapped[ExamStatus] = mapped_column(enum_column(ExamStatus), default=ExamStatus.DRAFT)
     results_published_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
-    exam_questions: Mapped[list["ExamQuestion"]] = relationship(cascade="all, delete-orphan")
+    subject: Mapped[Subject] = relationship()
+    exam_questions: Mapped[list["ExamQuestion"]] = relationship(
+        order_by="ExamQuestion.id", cascade="all, delete-orphan"
+    )
     assignments: Mapped[list["ExamAssignment"]] = relationship(cascade="all, delete-orphan")
 
 
@@ -44,6 +50,8 @@ class ExamQuestion(Base):
     marks: Mapped[Decimal] = mapped_column(Numeric(8, 2))
     negative_marks: Mapped[Decimal] = mapped_column(Numeric(8, 2), default=Decimal("0"))
 
+    question: Mapped[Question] = relationship()
+
 
 class ExamAssignment(Base):
     """Permission for one student to take an exam."""
@@ -55,3 +63,5 @@ class ExamAssignment(Base):
     exam_id: Mapped[int] = mapped_column(ForeignKey("exams.id"))
     student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     assigned_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utc_now)
+
+    student: Mapped[User] = relationship()

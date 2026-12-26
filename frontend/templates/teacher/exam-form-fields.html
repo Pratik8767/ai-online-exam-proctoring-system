@@ -1,0 +1,10 @@
+<label>Title <input name="title" maxlength="200" required></label>
+<div class="form-grid">
+  <label>Subject <select name="subject_id" required></select></label>
+  <label>Duration in minutes <input name="duration_minutes" type="number" min="1" max="600" value="60" required></label>
+  <label>Opens at <input name="starts_at" type="datetime-local" required></label>
+  <label>Closes at <input name="ends_at" type="datetime-local" required></label>
+  <label>Pass percentage <input name="pass_percentage" type="number" min="0" max="100" step="0.01" value="40" required></label>
+</div>
+<label>Instructions for students <textarea name="instructions" rows="3" maxlength="10000"></textarea></label>
+<label class="check-label"><input name="proctoring_enabled" type="checkbox" checked> Use webcam proctoring</label>

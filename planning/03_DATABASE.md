@@ -49,6 +49,14 @@ SQLite through SQLAlchemy, portable to MySQL. Every table has an `id` primary ke
 - `question_order` and `selected_option_ids` are JSON columns.
 - Schema changes during development: recreate the database and run the seed script.
 
+## Exam editing rules
+
+- Settings and questions can change only while the exam is a draft.
+- A published exam can move back to draft until the first student starts it.
+- Students can be added to a published exam until it closes. A student who has started cannot be removed.
+- Once an exam uses a question, the question's subject and type are fixed. After an attempt starts, the question is locked.
+- All questions of an exam belong to the exam's subject.
+
 ## Marking rules
 
 | Case | Marks |

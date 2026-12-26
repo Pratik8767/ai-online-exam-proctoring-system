@@ -1,0 +1,19 @@
+<dialog class="wide-dialog" id="import-dialog" aria-labelledby="import-title">
+  <form id="import-form">
+    <h2 id="import-title">Import questions</h2>
+    <p>
+      Download the template
+      (<a href="/api/questions/import-template?format=xlsx">Excel</a> or
+      <a href="/api/questions/import-template?format=csv">CSV</a>),
+      replace the example rows with your questions and upload the file.
+    </p>
+    <p class="muted">If any row is wrong, nothing is imported and every wrong row is listed.</p>
+    <p class="message" id="import-message" role="alert" hidden></p>
+    <ul class="error-list" id="import-errors" hidden></ul>
+    <label>File, up to 500 questions <input name="file" type="file" accept=".xlsx,.csv" required></label>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="import-cancel-button" type="button">Close</button>
+      <button class="button" type="submit">Import</button>
+    </div>
+  </form>
+</dialog>

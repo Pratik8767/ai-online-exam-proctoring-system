@@ -2,7 +2,7 @@
 
 A web application for conducting online exams, from building the question bank to issuing certificates. It monitors students during the exam and alerts the teacher in real time.
 
-> **Status:** In development. Phase 1 is complete: login, role-based dashboards, and user and subject management. The other features below are planned.
+> **Status:** In development. Phases 1 and 2 are complete: login, role-based dashboards, user and subject management, the question bank with Excel/CSV import, and exam creation. The other features below are planned.
 
 ## Features
 
@@ -53,7 +53,7 @@ planning/    Project plan, architecture and coding rules
 ## Roadmap
 
 - [x] Phase 1: Foundation, login and roles
-- [ ] Phase 2: Question bank and exam creation
+- [x] Phase 2: Question bank and exam creation
 - [ ] Phase 3: Exam engine and results
 - [ ] Phase 4: Proctoring and live monitoring
 - [ ] Phase 5: AI grading, analytics and certificates

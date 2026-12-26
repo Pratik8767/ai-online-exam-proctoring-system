@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse, RedirectResponse, Response
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException
 
-from app.core.errors import AppError, NotLoggedInError
+from app.core.errors import AppError, NotLoggedInError, describe_validation_errors
 from app.core.templates import render_page
 
 
@@ -32,13 +32,7 @@ def handle_http_error(request: Request, error: HTTPException) -> Response:
 
 
 def handle_validation_error(request: Request, error: RequestValidationError) -> Response:
-    """Name the wrong fields without repeating the input, which may hold a password."""
-    messages = []
-    for item in error.errors():
-        field = str(item["loc"][-1]).replace("_", " ").capitalize()
-        reason = item["msg"].removeprefix("Value error, ")
-        messages.append(f"{field}: {reason}")
-    return error_response(request, 422, "; ".join(messages))
+    return error_response(request, 422, describe_validation_errors(error.errors()))
 
 
 def handle_integrity_error(request: Request, _error: IntegrityError) -> Response:

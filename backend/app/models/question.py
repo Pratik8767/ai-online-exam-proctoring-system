@@ -7,6 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 from app.models.enums import Difficulty, QuestionType, enum_column
+from app.models.subject import Subject
 
 
 class Question(Base):
@@ -27,6 +28,7 @@ class Question(Base):
     keywords: Mapped[str | None] = mapped_column(Text)
     is_active: Mapped[bool] = mapped_column(default=True)
 
+    subject: Mapped[Subject] = relationship()
     options: Mapped[list["Option"]] = relationship(
         order_by="Option.position", cascade="all, delete-orphan"
     )

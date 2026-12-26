@@ -9,6 +9,9 @@
     {% if user.role == "admin" %}
     {{ nav_link(request, "/admin/users", "Users") }}
     {{ nav_link(request, "/admin/subjects", "Subjects") }}
+    {% elif user.role == "teacher" %}
+    {{ nav_link(request, "/teacher/questions", "Questions") }}
+    {{ nav_link(request, "/teacher/exams", "Exams") }}
     {% endif %}
   </nav>
   <div class="account">

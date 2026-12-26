@@ -73,7 +73,7 @@ Create a folder only when its first file is needed.
 | `/api/users` | Admin | 1 |
 | `/api/subjects` | Admin edits, teacher reads | 1 |
 | `/api/questions` | Teacher | 2 |
-| `/api/exams` | Teacher | 2 |
+| `/api/exams` | Teacher; students list their own at `/api/exams/assigned` | 2 |
 | `/api/attempts` | Student | 3 |
 | `/api/reviews` | Teacher | 3 |
 | `/api/results` | Teacher, student | 3 |

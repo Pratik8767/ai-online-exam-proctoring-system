@@ -25,6 +25,16 @@ def list_users(db: Session, role: UserRole | None = None, search: str = "") -> l
     return list(db.scalars(query))
 
 
+def list_active_students(db: Session) -> list[User]:
+    """Return the students who can be assigned to an exam."""
+    query = (
+        select(User)
+        .where(User.role == UserRole.STUDENT, User.is_active.is_(True))
+        .order_by(User.full_name, User.id)
+    )
+    return list(db.scalars(query))
+
+
 def count_active_users(db: Session) -> UserSummary:
     """Count active accounts per role."""
     query = select(User.role, func.count()).where(User.is_active.is_(True)).group_by(User.role)

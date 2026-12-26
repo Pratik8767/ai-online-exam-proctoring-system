@@ -16,6 +16,14 @@ def list_subjects(db: Session, include_inactive: bool) -> list[Subject]:
     return list(db.scalars(query))
 
 
+def get_active_subject(db: Session, subject_id: int) -> Subject:
+    """Return a subject that can be used for new questions and exams."""
+    subject = db.get(Subject, subject_id)
+    if subject is None or not subject.is_active:
+        raise NotFoundError("Subject not found or inactive.")
+    return subject
+
+
 def create_subject(db: Session, data: SubjectCreate) -> Subject:
     """Create a subject with a unique name and code."""
     ensure_subject_is_unique(db, data.name, data.code)

@@ -13,6 +13,9 @@ PAGES = [
     ("/admin/users", {ADMIN}),
     ("/admin/subjects", {ADMIN}),
     ("/teacher/dashboard", {TEACHER}),
+    ("/teacher/questions", {TEACHER}),
+    ("/teacher/exams", {TEACHER}),
+    ("/teacher/exams/1", {TEACHER}),
     ("/student/dashboard", {STUDENT}),
 ]
 APIS = [
@@ -23,6 +26,23 @@ APIS = [
     ("GET", "/api/subjects", {ADMIN, TEACHER}),
     ("POST", "/api/subjects", {ADMIN}),
     ("PATCH", "/api/subjects/1", {ADMIN}),
+    ("GET", "/api/questions", {TEACHER}),
+    ("POST", "/api/questions", {TEACHER}),
+    ("PUT", "/api/questions/1", {TEACHER}),
+    ("DELETE", "/api/questions/1", {TEACHER}),
+    ("GET", "/api/questions/import-template", {TEACHER}),
+    ("POST", "/api/questions/import", {TEACHER}),
+    ("GET", "/api/exams", {TEACHER}),
+    ("POST", "/api/exams", {TEACHER}),
+    ("GET", "/api/exams/assigned", {STUDENT}),
+    ("GET", "/api/exams/student-choices", {TEACHER}),
+    ("GET", "/api/exams/1", {TEACHER}),
+    ("PUT", "/api/exams/1", {TEACHER}),
+    ("DELETE", "/api/exams/1", {TEACHER}),
+    ("PUT", "/api/exams/1/questions", {TEACHER}),
+    ("PUT", "/api/exams/1/students", {TEACHER}),
+    ("POST", "/api/exams/1/publish", {TEACHER}),
+    ("POST", "/api/exams/1/unpublish", {TEACHER}),
 ]
 
 
