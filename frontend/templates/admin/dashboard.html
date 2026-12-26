@@ -1,0 +1,14 @@
+{% extends "dashboard-layout.html" %}
+{% from "macros.html" import profile_card %}
+{% block title %}Admin dashboard{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/admin/dashboard.js"></script>{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<section class="stats" aria-label="Active records">
+  <div class="card stat"><span>Students</span><strong id="student-count">…</strong></div>
+  <div class="card stat"><span>Teachers</span><strong id="teacher-count">…</strong></div>
+  <div class="card stat"><span>Admins</span><strong id="admin-count">…</strong></div>
+  <div class="card stat"><span>Subjects</span><strong id="subject-count">…</strong></div>
+</section>
+{{ profile_card(user) }}
+{% endblock %}

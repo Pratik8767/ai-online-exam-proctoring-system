@@ -1,0 +1,21 @@
+/* Shared design values. Use these instead of fixed colours and sizes. */
+:root {
+  --color-background: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-text: #1c2536;
+  --color-muted: #5b6780;
+  --color-border: #d5dbe6;
+  --color-primary: #1f5fbf;
+  --color-primary-dark: #174a96;
+  --color-primary-light: #e5eefb;
+  --color-success: #17693b;
+  --color-success-light: #e0f4e8;
+  --color-danger: #a92525;
+  --color-danger-light: #fce8e8;
+
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 1.5rem;
+  --radius: 8px;
+  --font: "Segoe UI", system-ui, sans-serif;
+}

@@ -1,0 +1,7 @@
+{% extends "dashboard-layout.html" %}
+{% from "macros.html" import profile_card %}
+{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<h1>Student dashboard</h1>
+{{ profile_card(user) }}
+{% endblock %}

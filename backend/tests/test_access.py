@@ -1,0 +1,79 @@
+"""Role checks on every page and API."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.models import UserRole
+from conftest import LoginAs
+
+ADMIN, TEACHER, STUDENT = UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT
+
+PAGES = [
+    ("/admin/dashboard", {ADMIN}),
+    ("/admin/users", {ADMIN}),
+    ("/admin/subjects", {ADMIN}),
+    ("/teacher/dashboard", {TEACHER}),
+    ("/student/dashboard", {STUDENT}),
+]
+APIS = [
+    ("GET", "/api/users", {ADMIN}),
+    ("GET", "/api/users/summary", {ADMIN}),
+    ("POST", "/api/users", {ADMIN}),
+    ("PATCH", "/api/users/1", {ADMIN}),
+    ("GET", "/api/subjects", {ADMIN, TEACHER}),
+    ("POST", "/api/subjects", {ADMIN}),
+    ("PATCH", "/api/subjects/1", {ADMIN}),
+]
+
+
+@pytest.mark.parametrize("role", list(UserRole))
+def test_each_role_lands_on_its_own_dashboard(login_as: LoginAs, role: UserRole) -> None:
+    client = login_as(role)
+    assert client.get("/").headers["location"] == f"/{role}/dashboard"
+    assert client.get("/login").headers["location"] == "/"
+
+
+@pytest.mark.parametrize("role", list(UserRole))
+@pytest.mark.parametrize(("path", "allowed"), PAGES)
+def test_page_access(
+    login_as: LoginAs, role: UserRole, path: str, allowed: set[UserRole]
+) -> None:
+    response = login_as(role).get(path)
+
+    assert response.status_code == (200 if role in allowed else 403)
+    assert "text/html" in response.headers["content-type"]
+    assert response.headers["cache-control"] == "no-store"
+
+
+@pytest.mark.parametrize("role", list(UserRole))
+@pytest.mark.parametrize(("method", "path", "allowed"), APIS)
+def test_api_access(
+    login_as: LoginAs, role: UserRole, method: str, path: str, allowed: set[UserRole]
+) -> None:
+    response = login_as(role).request(method, path)
+
+    if role in allowed:
+        assert response.status_code != 403
+    else:
+        assert response.status_code == 403
+
+
+def test_visitor_is_blocked_everywhere(client: TestClient) -> None:
+    assert client.get("/").headers["location"] == "/login"
+    assert client.get("/login").status_code == 200
+    for path, _allowed in PAGES:
+        assert client.get(path).headers["location"] == "/login"
+    for method, path, _allowed in APIS:
+        assert client.request(method, path).status_code == 401
+
+
+def test_unknown_address(client: TestClient) -> None:
+    page, api = client.get("/unknown"), client.get("/api/unknown")
+    assert page.status_code == api.status_code == 404
+    assert "text/html" in page.headers["content-type"]
+    assert "detail" in api.json()
+
+
+def test_scripts_have_correct_file_type(client: TestClient) -> None:
+    response = client.get("/static/js/common/api.js")
+    assert response.headers["content-type"].startswith("text/javascript")

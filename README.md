@@ -2,7 +2,7 @@
 
 A web application for conducting online exams, from building the question bank to issuing certificates. It monitors students during the exam and alerts the teacher in real time.
 
-> **Status:** In development. The features below are planned and are being built in phases.
+> **Status:** In development. Phase 1 is complete: login, role-based dashboards, and user and subject management. The other features below are planned.
 
 ## Features
 
@@ -52,7 +52,7 @@ planning/    Project plan, architecture and coding rules
 
 ## Roadmap
 
-- [ ] Phase 1: Foundation, login and roles
+- [x] Phase 1: Foundation, login and roles
 - [ ] Phase 2: Question bank and exam creation
 - [ ] Phase 3: Exam engine and results
 - [ ] Phase 4: Proctoring and live monitoring
@@ -61,7 +61,48 @@ planning/    Project plan, architecture and coding rules
 
 ## Setup
 
-Setup instructions will be added when Phase 1 is complete.
+Requires Python 3.12. The commands are for Windows PowerShell, run from the project folder.
+
+1. Create the environment and install the packages:
+
+   ```powershell
+   py -3.12 -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+
+2. Create the settings file:
+
+   ```powershell
+   Copy-Item .env.example .env
+   .venv\Scripts\python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+
+   Paste the printed value after `SECRET_KEY=` in `.env`.
+
+3. Add the demo data and start the server:
+
+   ```powershell
+   .venv\Scripts\python backend\scripts\seed.py
+   .venv\Scripts\python -m uvicorn app.main:app --app-dir backend
+   ```
+
+4. Open http://localhost:8000.
+
+### Demo accounts
+
+For local use only. Change these passwords before using the system for real.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | Admin@123 |
+| Teacher | teacher@example.com | Teacher@123 |
+| Student | student@example.com | Student@123 |
+
+### Run the tests
+
+```powershell
+.venv\Scripts\python -m pytest
+```
 
 ## About
 

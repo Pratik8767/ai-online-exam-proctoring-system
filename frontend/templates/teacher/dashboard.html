@@ -1,0 +1,13 @@
+{% extends "dashboard-layout.html" %}
+{% from "macros.html" import profile_card %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/teacher/dashboard.js"></script>{% endblock %}
+{% block content %}
+<h1>Teacher dashboard</h1>
+{{ profile_card(user) }}
+<section class="card">
+  <h2>Subjects</h2>
+  <ul class="plain-list" id="subject-list"></ul>
+  <p class="muted" id="subject-status">Loading…</p>
+</section>
+{% endblock %}

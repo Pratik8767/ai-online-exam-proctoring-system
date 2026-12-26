@@ -1,0 +1,55 @@
+{% extends "dashboard-layout.html" %}
+{% block title %}Users{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/admin/users.js"></script>{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Users</h1>
+  <button class="button" id="add-button" type="button">Add user</button>
+</div>
+<section class="card">
+  <form class="filters" id="filter-form">
+    <label>Search
+      <input name="search" type="search" placeholder="Name or email">
+    </label>
+    <label>Role
+      <select name="role">
+        <option value="">All roles</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+  </form>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="user-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="table-status">Loading…</p>
+</section>
+
+<dialog id="user-dialog" aria-labelledby="dialog-title">
+  <form id="user-form">
+    <h2 id="dialog-title">Add user</h2>
+    <p class="message" id="dialog-message" role="alert" hidden></p>
+    <label>Full name <input name="full_name" maxlength="100" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label id="role-field">Role
+      <select name="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <label>Password
+      <input name="password" type="password" minlength="8" autocomplete="new-password">
+      <small class="muted" id="password-hint"></small>
+    </label>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-button" type="button">Cancel</button>
+      <button class="button" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

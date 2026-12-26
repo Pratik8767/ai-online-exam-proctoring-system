@@ -1,0 +1,14 @@
+{% macro nav_link(request, path, label) %}
+<a href="{{ path }}" {% if request.url.path == path %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro profile_card(user) %}
+<section class="card">
+  <h2>My account</h2>
+  <dl class="details">
+    <dt>Name</dt><dd>{{ user.full_name }}</dd>
+    <dt>Email</dt><dd>{{ user.email }}</dd>
+    <dt>Role</dt><dd>{{ user.role | capitalize }}</dd>
+  </dl>
+</section>
+{% endmacro %}

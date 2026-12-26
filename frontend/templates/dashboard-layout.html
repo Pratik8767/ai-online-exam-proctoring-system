@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import nav_link %}
+
+{% block body %}
+<header class="top-bar">
+  <a class="brand" href="/">{{ app_name }}</a>
+  <nav class="main-nav" aria-label="Main">
+    {{ nav_link(request, "/" ~ user.role ~ "/dashboard", "Dashboard") }}
+    {% if user.role == "admin" %}
+    {{ nav_link(request, "/admin/users", "Users") }}
+    {{ nav_link(request, "/admin/subjects", "Subjects") }}
+    {% endif %}
+  </nav>
+  <div class="account">
+    <span>{{ user.full_name }} <span class="badge">{{ user.role | capitalize }}</span></span>
+    <button class="button button-secondary" id="logout-button" type="button">Log out</button>
+  </div>
+</header>
+<main class="page">
+  <p class="message" id="page-message" role="status" hidden></p>
+  {% block content %}{% endblock %}
+</main>
+<script type="module" src="/static/js/common/logout.js"></script>
+{% endblock %}
