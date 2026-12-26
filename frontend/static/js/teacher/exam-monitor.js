@@ -68,7 +68,7 @@ async function loadState() {
 
 function showConnection(isConnected) {
   connectionState.textContent = isConnected ? "Live" : "Reconnecting…";
-  connectionState.className = `badge ${isConnected ? "badge-success" : "badge-danger"}`;
+  connectionState.className = `badge ${isConnected ? "badge-success badge-live" : "badge-danger"}`;
 }
 
 async function start() {

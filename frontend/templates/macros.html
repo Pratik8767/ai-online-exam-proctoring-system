@@ -1,16 +1,25 @@
-{% macro nav_link(request, path, label) %}
-<a href="{{ path }}" {% if request.url.path == path or request.url.path.startswith(path ~ "/") %}aria-current="page"{% endif %}>{{ label }}</a>
+{% macro icon(name) %}
+<svg class="icon icon-{{ name }}" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>
 {% endmacro %}
 
-{% macro profile_card(user) %}
-<section class="card">
-  <h2>My account</h2>
-  <dl class="details">
-    <dt>Name</dt><dd>{{ user.full_name }}</dd>
-    <dt>Email</dt><dd>{{ user.email }}</dd>
-    <dt>Role</dt><dd>{{ user.role | capitalize }}</dd>
-  </dl>
-</section>
+{% macro brand(app_name) %}
+<a class="brand" href="/"><img src="/static/favicon.svg" alt="">{{ app_name }}</a>
+{% endmacro %}
+
+{% macro theme_toggle(class="") %}
+<button class="menu-button theme-toggle {{ class }}" type="button">{{ icon("moon") }}{{ icon("sun") }}<span>Dark mode</span></button>
+{% endmacro %}
+
+{% macro nav_link(request, path, label, icon_name) %}
+<a href="{{ path }}" {% if request.url.path == path or request.url.path.startswith(path ~ "/") %}aria-current="page"{% endif %}>{{ icon(icon_name) }}{{ label }}</a>
+{% endmacro %}
+
+{% macro stat(label, id, icon_name, value="") %}
+<div class="card stat">{{ icon(icon_name) }}<span>{{ label }}</span><strong id="{{ id }}">{{ value }}</strong></div>
+{% endmacro %}
+
+{% macro shortcut(path, title, text, icon_name) %}
+<a class="card shortcut" href="{{ path }}">{{ icon(icon_name) }}<strong>{{ title }}</strong><span>{{ text }}</span></a>
 {% endmacro %}
 
 {% macro question_type_options() %}

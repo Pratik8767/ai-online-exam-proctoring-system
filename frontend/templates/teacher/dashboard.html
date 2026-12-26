@@ -1,14 +1,20 @@
 {% extends "dashboard-layout.html" %}
-{% from "macros.html" import profile_card %}
+{% from "macros.html" import stat %}
 {% block title %}Teacher dashboard{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/teacher/dashboard.js"></script>{% endblock %}
 {% block content %}
-<h1>Teacher dashboard</h1>
+<section class="banner">
+  <div>
+    <h1>Welcome back, <mark>{{ user.full_name.split()[0] }}</mark></h1>
+    <p id="banner-text">Loading your exams…</p>
+  </div>
+  <a class="button button-highlight" href="/teacher/exams">Go to my exams</a>
+</section>
 <section class="stats" aria-label="My exams">
-  <div class="card stat"><span>Drafts</span><strong id="draft-count">…</strong></div>
-  <div class="card stat"><span>Upcoming</span><strong id="upcoming-count">…</strong></div>
-  <div class="card stat"><span>Open now</span><strong id="live-count">…</strong></div>
-  <div class="card stat"><span>Results published</span><strong id="published-count">…</strong></div>
+  {{ stat("Drafts", "draft-count", "edit", "…") }}
+  {{ stat("Upcoming", "upcoming-count", "clock", "…") }}
+  {{ stat("Open now", "live-count", "live", "…") }}
+  {{ stat("Results published", "published-count", "award", "…") }}
 </section>
 <section class="card">
   <h2>Open or waiting for results</h2>
@@ -20,5 +26,4 @@
   </div>
   <p class="muted" id="table-status">Loading…</p>
 </section>
-{{ profile_card(user) }}
 {% endblock %}

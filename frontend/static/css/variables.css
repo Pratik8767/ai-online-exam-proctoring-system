@@ -1,21 +1,90 @@
 /* Shared design values. Use these instead of fixed colours and sizes. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/static/vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/static/vendor/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root {
-  --color-background: #f3f5f9;
+  color-scheme: light;
+
+  --color-background: #f4f5fa;
   --color-surface: #ffffff;
-  --color-text: #1c2536;
-  --color-muted: #5b6780;
-  --color-border: #d5dbe6;
-  --color-primary: #1f5fbf;
-  --color-primary-dark: #174a96;
-  --color-primary-light: #e5eefb;
-  --color-success: #17693b;
-  --color-success-light: #e0f4e8;
-  --color-danger: #a92525;
-  --color-danger-light: #fce8e8;
+  --color-raised: #eef0f8;
+  --color-text: #171b2e;
+  --color-muted: #59607a;
+  --color-border: #dfe2ec;
+  --color-control-border: #858ca3;
+
+  --color-primary: #3350e6;
+  --color-primary-hover: #2439b8;
+  --color-primary-light: #e8ecff;
+  --color-link: #2a43cc;
+  --color-chart: #3350e6;
+
+  --color-success: #11663c;
+  --color-success-light: #dcf4e6;
+  --color-danger: #ac2028;
+  --color-danger-light: #fde7e7;
+  --color-star: #b45f00;
+
+  /* The dark blue panels look the same in both themes. */
+  --color-ink: #18225c;
+  --color-ink-soft: #26337a;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #c5cdf5;
+
+  /* The highlighter pen: marks the one thing to notice. */
+  --color-highlight: #ffd034;
+  --color-on-highlight: #2b2100;
+
+  --shadow-small: 0 1px 2px rgb(23 27 46 / 6%), 0 4px 16px rgb(23 27 46 / 5%);
+  --shadow-large: 0 24px 64px rgb(12 16 32 / 28%);
 
   --space-small: 0.5rem;
   --space-medium: 1rem;
   --space-large: 1.5rem;
-  --radius: 8px;
-  --font: "Segoe UI", system-ui, sans-serif;
+  --space-huge: 2.5rem;
+  --radius: 10px;
+  --radius-large: 18px;
+  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "Figtree", "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #0d111d;
+  --color-surface: #161c2c;
+  --color-raised: #1f273a;
+  --color-text: #e8ebf5;
+  --color-muted: #a4adc4;
+  --color-border: #2a3348;
+  --color-control-border: #707a97;
+
+  --color-primary: #4964f2;
+  --color-primary-hover: #3a53d8;
+  --color-primary-light: #232d58;
+  --color-link: #aab8ff;
+  --color-chart: #8296ff;
+
+  --color-success: #7be0a8;
+  --color-success-light: #133525;
+  --color-danger: #ffa3a3;
+  --color-danger-light: #431a20;
+  --color-star: #ffd034;
+
+  --color-ink: #1b2452;
+  --color-ink-soft: #2a3670;
+
+  --shadow-small: none;
+  --shadow-large: 0 24px 64px rgb(0 0 0 / 60%);
 }

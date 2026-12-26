@@ -1,9 +1,14 @@
 {% extends "dashboard-layout.html" %}
-{% from "macros.html" import profile_card %}
 {% block title %}Student dashboard{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/student/dashboard.js"></script>{% endblock %}
 {% block content %}
-<h1>Student dashboard</h1>
+<section class="banner">
+  <div>
+    <h1>Welcome back, <mark>{{ user.full_name.split()[0] }}</mark></h1>
+    <p id="banner-text">Loading your exams…</p>
+  </div>
+  <a class="button button-highlight" id="banner-link" hidden></a>
+</section>
 <section class="card">
   <h2>My exams</h2>
   <div class="table-wrapper">
@@ -14,5 +19,4 @@
   </div>
   <p class="muted" id="table-status">Loading…</p>
 </section>
-{{ profile_card(user) }}
 {% endblock %}

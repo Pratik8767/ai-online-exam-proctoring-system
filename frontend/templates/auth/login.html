@@ -1,22 +1,35 @@
 {% extends "base.html" %}
+{% from "macros.html" import brand, theme_toggle %}
 {% block title %}Log in{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/auth/login.js"></script>{% endblock %}
 {% block body %}
-<main class="center-page">
-  <section class="card narrow-card">
-    <h1>{{ app_name }}</h1>
-    <p class="muted">Log in with the account given by your administrator.</p>
-    <p class="message" id="page-message" role="status" hidden></p>
-    <form id="login-form" method="post">
-      <label>Email
-        <input name="email" type="email" autocomplete="username" required autofocus>
-      </label>
-      <label>Password
-        <input name="password" type="password" autocomplete="current-password" required>
-      </label>
-      <button class="button" type="submit">Log in</button>
-    </form>
-    <p><a href="/verify">Verify a certificate</a></p>
-  </section>
-</main>
+{{ theme_toggle("theme-corner") }}
+<div class="login-page">
+  <aside class="login-intro">
+    <h2>Fair exams, from the first question to the certificate.</h2>
+    <div class="sample-paper" aria-hidden="true">
+      <header><span>Question 3 of 10</span><strong>24:18 left</strong></header>
+      <p>Which normal form removes <mark>transitive dependencies</mark>?</p>
+      <ul><li>First normal form</li><li>Second normal form</li><li class="is-picked">Third normal form</li></ul>
+    </div>
+  </aside>
+  <main class="login-form">
+    <div>
+      {{ brand(app_name) }}
+      <h1>Log in</h1>
+      <p class="muted">Use the account given by your administrator.</p>
+      <p class="message" id="page-message" role="status" hidden></p>
+      <form id="login-form" method="post">
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required autofocus>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button" type="submit">Log in</button>
+      </form>
+      <p><a href="/verify">Verify a certificate</a></p>
+    </div>
+  </main>
+</div>
 {% endblock %}

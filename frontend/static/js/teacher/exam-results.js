@@ -31,9 +31,22 @@ function createOutcome(row) {
   });
 }
 
+function createStudentCell(row) {
+  return createElement("div", { className: "two-lines" }, [
+    createElement("strong", { text: row.student_name }),
+    createElement("small", { text: row.email, className: "muted" }),
+  ]);
+}
+
+function createScore(row, maxScore) {
+  if (row.score === null) return "–";
+  const text = `${formatNumber(row.score)} / ${formatNumber(maxScore)}`;
+  return createElement("span", { text, className: "nowrap" });
+}
+
 function createAnswerLink(row) {
   if (row.score === null) return "";
-  const link = createElement("a", { text: "View answers" });
+  const link = createElement("a", { text: "View answers", className: "nowrap" });
   link.href = `/teacher/attempts/${row.attempt_id}`;
   return link;
 }
@@ -45,9 +58,9 @@ function showResults(results) {
   publishButton.disabled = results.publish_blocker !== null;
   document.getElementById("result-rows").replaceChildren(...results.rows.map((row) => createRow([
     row.rank ?? "–",
-    `${row.student_name} (${row.email})`,
+    createStudentCell(row),
     describeStatus(row, results.has_ended),
-    row.score === null ? "–" : `${formatNumber(row.score)} / ${formatNumber(results.max_score)}`,
+    createScore(row, results.max_score),
     row.percentage === null ? "–" : `${formatNumber(row.percentage)}%`,
     row.trust_score === null ? "–" : createTrustBadge(row.trust_score),
     createOutcome(row),

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros.html" import theme_toggle %}
 {% block title %}Exam{% endblock %}
 {% block scripts %}
 <link rel="stylesheet" href="/static/css/exam.css">
@@ -9,6 +10,7 @@
   <strong id="exam-title">Exam</strong>
   <span class="save-state" id="save-state" role="status"></span>
   <span class="timer">Time left <strong id="timer" role="timer">--:--</strong></span>
+  {{ theme_toggle() }}
 </header>
 <main class="page">
   <p class="message" id="page-message" role="alert" hidden></p>

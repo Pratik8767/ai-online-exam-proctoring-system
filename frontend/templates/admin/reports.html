@@ -1,4 +1,5 @@
 {% extends "dashboard-layout.html" %}
+{% from "macros.html" import stat %}
 {% block title %}Reports{% endblock %}
 {% block scripts %}
 <script defer src="/static/vendor/chartjs/chart.umd.js"></script>
@@ -9,10 +10,10 @@
 <p class="muted" id="page-status">Loading…</p>
 <div id="report-content" hidden>
   <section class="stats" aria-label="Summary">
-    <div class="card stat"><span>Published exams</span><strong id="exam-count"></strong></div>
-    <div class="card stat"><span>Attempts</span><strong id="attempt-count"></strong></div>
-    <div class="card stat"><span>Average score</span><strong id="average-score"></strong></div>
-    <div class="card stat"><span>Pass rate</span><strong id="pass-rate"></strong></div>
+    {{ stat("Published exams", "exam-count", "exam") }}
+    {{ stat("Attempts", "attempt-count", "edit") }}
+    {{ stat("Average score", "average-score", "trend") }}
+    {{ stat("Pass rate", "pass-rate", "award") }}
   </section>
   <div class="chart-columns">
     <section class="card">

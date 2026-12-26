@@ -5,7 +5,7 @@
 <script type="module" src="/static/js/teacher/exam-monitor.js"></script>
 {% endblock %}
 {% block content %}
-<p><a href="/teacher/exams/{{ exam_id }}">← Exam settings</a></p>
+<p class="back-link"><a href="/teacher/exams/{{ exam_id }}">← Exam settings</a></p>
 <p class="muted" id="monitor-loading">Loading…</p>
 <div id="monitor-content" data-exam-id="{{ exam_id }}" hidden>
   <div class="page-header">

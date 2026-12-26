@@ -1,7 +1,10 @@
 {% extends "base.html" %}
+{% from "macros.html" import brand, theme_toggle %}
 {% block title %}Error {{ code }}{% endblock %}
 {% block body %}
+{{ theme_toggle("theme-corner") }}
 <main class="center-page">
+  {{ brand(app_name) }}
   <section class="card narrow-card">
     <h1>Error {{ code }}</h1>
     <p>{{ message }}</p>

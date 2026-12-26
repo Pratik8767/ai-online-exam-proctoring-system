@@ -40,6 +40,10 @@ function showExams(exams) {
 
   const active = published.filter((exam) => exam.timing !== "upcoming");
   document.getElementById("exam-rows").replaceChildren(...active.map(createExamRow));
+  const waitingCount = active.filter((exam) => exam.timing === "ended").length;
+  document.getElementById("banner-text").textContent = waitingCount
+    ? `Waiting for your results: ${waitingCount} exam(s).`
+    : "All results are published.";
   tableStatus.textContent = active.length ? "" : "No exam is open or waiting for results.";
 }
 
@@ -48,6 +52,7 @@ async function loadPage() {
     showExams(await api.get("/exams"));
   } catch (error) {
     COUNT_IDS.forEach((id) => { document.getElementById(id).textContent = "–"; });
+    document.getElementById("banner-text").textContent = "";
     tableStatus.textContent = "Exams could not be loaded.";
     showMessage(error.message, "error");
   }

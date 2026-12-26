@@ -3,13 +3,20 @@
 const styles = getComputedStyle(document.documentElement);
 const readColor = (name) => styles.getPropertyValue(name).trim();
 
-const PRIMARY = readColor("--color-primary");
-const SURFACE = readColor("--color-surface");
-const GRID = readColor("--color-border");
-const TEXT = readColor("--color-muted");
+// Chart.js calls these functions on every update, so a theme change needs only an update.
+const PRIMARY = () => readColor("--color-chart");
+const SURFACE = () => readColor("--color-surface");
+const GRID = () => readColor("--color-border");
+const TEXT = () => readColor("--color-muted");
+
+window.Chart.defaults.font.family = readColor("--font");
 
 const ROW_HEIGHT = 40;
 const MAX_LABEL_LENGTH = 24;
+
+window.addEventListener("themechange", () => {
+  Object.values(window.Chart.instances).forEach((chart) => chart.update());
+});
 
 function shorten(label) {
   return label.length > MAX_LABEL_LENGTH ? `${label.slice(0, MAX_LABEL_LENGTH)}…` : label;
@@ -59,7 +66,7 @@ export function drawBarChart(canvas, labels, values, { isPercentage = true, isRo
     type: "bar",
     data: {
       labels,
-      datasets: [{ data: values, backgroundColor: PRIMARY, borderRadius: 4, maxBarThickness: 24 }],
+      datasets: [{ data: values, backgroundColor: PRIMARY, borderRadius: 6, maxBarThickness: 28 }],
     },
     options: {
       ...createOptions(isPercentage),

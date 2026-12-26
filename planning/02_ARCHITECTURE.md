@@ -50,7 +50,7 @@ MCA_major_project/
         │   ├── admin/
         │   ├── teacher/
         │   └── student/      Includes exam and proctoring modules
-        ├── vendor/           Chart.js, MediaPipe
+        ├── vendor/           Chart.js, MediaPipe, fonts
         └── models/           Face detection model
 ```
 

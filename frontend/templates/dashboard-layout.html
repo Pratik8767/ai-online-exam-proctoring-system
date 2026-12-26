@@ -1,30 +1,37 @@
 {% extends "base.html" %}
-{% from "macros.html" import nav_link %}
+{% from "macros.html" import brand, icon, nav_link, theme_toggle %}
 
 {% block body %}
-<header class="top-bar">
-  <a class="brand" href="/">{{ app_name }}</a>
-  <nav class="main-nav" aria-label="Main">
-    {{ nav_link(request, "/" ~ user.role ~ "/dashboard", "Dashboard") }}
-    {% if user.role == "admin" %}
-    {{ nav_link(request, "/admin/users", "Users") }}
-    {{ nav_link(request, "/admin/subjects", "Subjects") }}
-    {{ nav_link(request, "/admin/reports", "Reports") }}
-    {% elif user.role == "teacher" %}
-    {{ nav_link(request, "/teacher/questions", "Questions") }}
-    {{ nav_link(request, "/teacher/exams", "Exams") }}
-    {% else %}
-    {{ nav_link(request, "/student/progress", "My progress") }}
-    {% endif %}
-  </nav>
-  <div class="account">
-    <span>{{ user.full_name }} <span class="badge">{{ user.role | capitalize }}</span></span>
-    <button class="button button-secondary" id="logout-button" type="button">Log out</button>
-  </div>
-</header>
-<main class="page">
-  <p class="message" id="page-message" role="status" hidden></p>
-  {% block content %}{% endblock %}
-</main>
+<div class="app-shell">
+  <header class="side-bar">
+    {{ brand(app_name) }}
+    <nav class="main-nav" aria-label="Main">
+      {{ nav_link(request, "/" ~ user.role ~ "/dashboard", "Dashboard", "home") }}
+      {% if user.role == "admin" %}
+      {{ nav_link(request, "/admin/users", "Users", "users") }}
+      {{ nav_link(request, "/admin/subjects", "Subjects", "book") }}
+      {{ nav_link(request, "/admin/reports", "Reports", "chart") }}
+      {% elif user.role == "teacher" %}
+      {{ nav_link(request, "/teacher/questions", "Questions", "question") }}
+      {{ nav_link(request, "/teacher/exams", "Exams", "exam") }}
+      {% else %}
+      {{ nav_link(request, "/student/progress", "My progress", "trend") }}
+      {% endif %}
+    </nav>
+    <div class="side-bar-end">
+      {{ theme_toggle() }}
+      <div class="account">
+        <strong>{{ user.full_name }}</strong>
+        <small>{{ user.role | capitalize }}</small>
+        <small>{{ user.email }}</small>
+      </div>
+      <button class="menu-button" id="logout-button" type="button">{{ icon("logout") }}<span>Log out</span></button>
+    </div>
+  </header>
+  <main class="page">
+    <p class="message" id="page-message" role="status" hidden></p>
+    {% block content %}{% endblock %}
+  </main>
+</div>
 <script type="module" src="/static/js/common/logout.js"></script>
 {% endblock %}

@@ -62,6 +62,7 @@
 | 6.4 | 2026-12-26 | Setup from the README in a fresh folder |
 | 6.5 | 2026-12-26 | `start.bat` and `reset-demo.bat` run in a fresh folder |
 | 6.6 | 2026-12-26 | Full demo run twice in a row with a simulated camera; the browser was blocked from the internet |
+| Redesign | 2026-12-26 | 343 automated tests and all browser tests passed; text contrast of at least 4.5 and no sideways scrolling in both themes at three screen widths |
 
 ## Known issues
 
@@ -95,6 +96,8 @@
 | 2026-12-26 | Certificates are issued at the first download | One simple rule, also works for older results |
 | 2026-12-26 | Added `scikit-learn`, `qrcode`, `pillow` and Chart.js 4.4.9 | Suggested marks, QR codes and charts |
 | 2026-12-26 | Sample data is added only to a database without exams | Real data is never mixed with made-up data |
+| 2026-12-26 | New look with a side menu, light and dark mode | Requested by the user. The choice is kept in the browser; without one, the computer setting is used |
+| 2026-12-26 | Added the fonts Bricolage Grotesque and Figtree (open licence) | Loaded from the project, so they work offline |
 | 2026-12-26 | The application opens only on this computer unless `--lan` is used | Demo passwords are public |
 
 ## Waiting for the user

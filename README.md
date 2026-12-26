@@ -25,6 +25,9 @@ A web application for conducting online exams, from building the question bank t
 - Rank list, performance analytics and PDF scorecards
 - PDF certificates with QR verification
 
+**Interface**
+- Light and dark mode, on computers and phones
+
 ## Privacy
 
 Face detection runs in the student's browser. Camera video is never recorded or uploaded. Only the type and time of each violation are stored. Proctoring only flags activity, and the teacher makes the final decision.

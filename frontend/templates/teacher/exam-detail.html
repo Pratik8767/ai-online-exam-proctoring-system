@@ -2,7 +2,7 @@
 {% block title %}Exam{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/teacher/exam-detail.js"></script>{% endblock %}
 {% block content %}
-<p><a href="/teacher/exams">← All exams</a></p>
+<p class="back-link"><a href="/teacher/exams">← All exams</a></p>
 <p class="muted" id="exam-loading">Loading…</p>
 <div id="exam-editor" data-exam-id="{{ exam_id }}" hidden>
   <div class="page-header">

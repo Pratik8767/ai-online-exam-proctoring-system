@@ -5,7 +5,7 @@ import { createElement } from "./ui.js";
 
 /** Show whether the exam window is upcoming, live or ended. */
 export function createTimingBadge(timing) {
-  const className = timing === "live" ? "badge badge-success" : "badge";
+  const className = timing === "live" ? "badge badge-success badge-live" : "badge";
   return createElement("span", { text: formatLabel(timing), className });
 }
 

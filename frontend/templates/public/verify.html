@@ -1,7 +1,10 @@
 {% extends "base.html" %}
+{% from "macros.html" import brand, theme_toggle %}
 {% block title %}Verify certificate{% endblock %}
 {% block body %}
+{{ theme_toggle("theme-corner") }}
 <main class="center-page">
+  {{ brand(app_name) }}
   <section class="card narrow-card">
     <h1>Verify certificate</h1>
     {% if certificate %}
